@@ -2955,17 +2955,16 @@ body{
                             <button type="button" class="btn-secondary" onclick="loadMyRezultzBackupHistory()">Refresh Backup History</button>
                             <div id="saBackupFeedback" role="status" style="margin-top:12px;"></div>
                             <div style="margin-top:20px;padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;">
-                                <h4 style="margin:0 0 8px;">Single School Recovery — Preview</h4>
-                                <p style="font-size:13px;color:#64748b;">Choose a backup and the affected school to inspect records. This stage is read-only; it will not restore or overwrite anything.</p>
+                                <h4 style="margin:0 0 8px;">School Records Recovery Centre</h4>
+                                <p style="font-size:13px;color:#64748b;">Recover only the selected deleted student profiles, groups of students, class records or results. Selecting a school only scopes the search; it does not restore the whole school. Existing records are never overwritten. Super Admin, payment, subscription and platform records are excluded.</p>
                                 <label for="saRecoveryBackup">Backup file</label>
                                 <select id="saRecoveryBackup" style="display:block;width:100%;padding:10px;margin:6px 0 12px;"><option value="">Load backup history first</option></select>
-                                <label for="saRecoverySchool">Affected existing school</label>
+                                <label for="saRecoverySchool">Affected school</label>
                                 <select id="saRecoverySchool" style="display:block;width:100%;padding:10px;margin:6px 0 12px;"><option value="">Load schools first</option></select>
-                                <label for="saRecoveryDeletedSchoolId">Deleted school ID (only if the school was deleted)</label>
-                                <input id="saRecoveryDeletedSchoolId" type="text" autocomplete="off" placeholder="Enter the original school ID" style="display:block;width:100%;;padding:10px;margin:6px 0 12px;">
                                 <button type="button" class="btn-secondary" onclick="loadMyRezultzRecoveryOptions()">Load Backups and Schools</button>
-                                <button type="button" class="btn-primary" onclick="previewMyRezultzSchoolRecovery()">Preview School Recovery</button>
-                                <div id="saRecoveryPreview" role="status" style="margin-top:12px;">No recovery preview has been run.</div>
+                                <button type="button" class="btn-primary" onclick="loadMyRezultzRecoveryItems()">Find Recoverable Records</button>
+                                <div id="saRecoveryPreview" role="status" style="margin-top:12px;">Select a backup and school, then find recoverable records.</div>
+                                <div id="saRecoveryItems" style="margin-top:12px;"></div>
                             </div>
                             <div id="saBackupHistory" class="table-responsive" style="margin-top:14px;">Backup history has not been loaded.</div>
                         </div>
@@ -5306,70 +5305,85 @@ body{
                 if (box) box.textContent = `Loaded ${(backupData.backups || []).length} backup(s) and ${(schoolData.schools || []).length} school(s).`;
             } catch (error) { if (box) box.textContent = `Could not load recovery options: ${error.message}`; }
         }
-        async function previewMyRezultzSchoolRecovery() {
-            const backupId = document.getElementById('saRecoveryBackup')?.value || '';
-            const deletedId = document.getElementById('saRecoveryDeletedSchoolId')?.value.trim() || '';
-            const schoolId = deletedId || document.getElementById('saRecoverySchool')?.value || '';
-            const box = document.getElementById('saRecoveryPreview');
-            if (!backupId || !schoolId) { if (box) box.textContent = 'Select both a backup file and a school first.'; return; }
-            if (box) box.textContent = 'Inspecting backup. No Firebase records will be changed...';
-            try {
-                const data = await communicationApi('/api/backups/recovery/preview', { method:'POST', body:JSON.stringify({ backupId, schoolId }) });
-                const rows = Object.entries(data.byCollection || {});
-                const list = rows.length ? `<ul>${rows.map(([name,count]) => `<li><strong>${platformSafe(name)}:</strong> ${Number(count).toLocaleString()}</li>`).join('')}</ul>` : '<p>No school-owned records were mapped.</p>';
-                const unknownRows = Object.entries(data.unclassifiedByCollection || {});
-                const unknownList = unknownRows.length ? `<ul>${unknownRows.map(([name,count]) => `<li><strong>${platformSafe(name)}:</strong> ${Number(count).toLocaleString()}</li>`).join('')}</ul>` : '<p>None.</p>';
-                const methods = Object.entries(data.ownershipMethods || {}).map(([name,count]) => `<li>${platformSafe(name)}: ${Number(count).toLocaleString()}</li>`).join('');
-                const samples = (data.unclassifiedExamples || []).map(x => `<li><code>${platformSafe(x.path)}</code></li>`).join('');
-                const deletedSchools = (data.deletedSchoolCandidates || []).map(s => `<li><strong>${platformSafe(s.name)}</strong> <code>${platformSafe(s.id)}</code> — ${Number(s.mappedRecords||0).toLocaleString()} traceably mapped backup record(s)${Object.keys(s.byCollection||{}).length ? `<ul>${Object.entries(s.byCollection).map(([n,c])=>`<li>${platformSafe(n)}: ${Number(c).toLocaleString()}</li>`).join('')}</ul>` : ''}</li>`).join('');
-                const comparison = data.comparison || {};
-                const comparisonRows = Object.entries(data.comparisonByCollection || {}).map(([name,counts]) => `<tr><td>${platformSafe(name)}</td><td>${Number(counts.missing||0).toLocaleString()}</td><td>${Number(counts.conflicting||0).toLocaleString()}</td><td>${Number(counts.unchanged||0).toLocaleString()}</td></tr>`).join('');
-                const comparisonTable = comparisonRows ? `<div style="overflow-x:auto;"><table><thead><tr><th>Collection</th><th>Missing</th><th>Conflicting</th><th>Unchanged</th></tr></thead><tbody>${comparisonRows}</tbody></table></div>` : '<p>No safely attributed records were available for comparison.</p>';
-                const compareErrors = Number(comparison.errors || 0);
-                box.innerHTML = `<div style="background:#fff;padding:12px;border:1px solid #cbd5e1;border-radius:8px;">
-                    <p><strong>School:</strong> ${platformSafe(data.school?.name)} (${platformSafe(data.school?.id)})</p>
-                    <p><strong>Backup:</strong> ${platformSafe(data.backup?.name)}</p>
-                    <p><strong>School-owned records mapped:</strong> ${Number(data.matchedRecords || 0).toLocaleString()}</p>
-                    <p><strong>Records belonging to other schools (excluded):</strong> ${Number(data.otherSchoolRecords || 0).toLocaleString()}</p>
-                    <h4>Mapped records by collection</h4>${list}
-                    <h4>Ownership methods</h4><ul>${methods || '<li>No ownership methods matched.</li>'}</ul>
-                    <h4>Unclassified records across the backup: ${Number(data.unclassifiedRecords || 0).toLocaleString()}</h4>${unknownList}
-                    ${samples ? `<details><summary>Show sample unclassified paths</summary><ul>${samples}</ul></details>` : ''}
-                    <h4>Deleted schools identified in this backup</h4>
-                    ${deletedSchools ? `<ul>${deletedSchools}</ul>` : '<p>No deleted school documents were confidently identified in this backup.</p>'}
-                    <p style="font-size:12px;color:#64748b;">Candidate counts include only records linked by an explicit school ID or a traceable parent document. Unclassified records are not assigned to a deleted school.</p>
-                    <h4>Read-only comparison with current Firebase</h4>
-                    <p><strong>Missing:</strong> ${Number(comparison.missing||0).toLocaleString()} &nbsp; <strong>Conflicting:</strong> ${Number(comparison.conflicting||0).toLocaleString()} &nbsp; <strong>Unchanged:</strong> ${Number(comparison.unchanged||0).toLocaleString()} &nbsp; <strong>Comparison errors:</strong> ${compareErrors.toLocaleString()}</p>
-                    ${comparisonTable}
-                    <p style="color:#92400e;background:#fffbeb;padding:10px;border-radius:8px;">${platformSafe(data.warning)}</p>
-                    <p><strong>Recovery scope:</strong> school data only. Platform settings, Super Admin accounts, subscriptions, payment records and audit logs are excluded.</p>
-                    <div style="margin-top:12px;padding:12px;border:1px solid #f59e0b;border-radius:8px;background:#fffbeb;">
-                      <strong>Restore missing school records</strong>
-                      <p style="font-size:12px;">This creates missing records only. Existing records are skipped and never overwritten. For a deleted school, the original schools/{schoolId} document must exist in the selected backup.</p>
-                      <label for="saRecoveryConfirmation">Type exactly: RESTORE SCHOOL ${platformSafe(data.school?.id)}</label>
-                      <input id="saRecoveryConfirmation" type="text" autocomplete="off" placeholder="RESTORE SCHOOL ${platformSafe(data.school?.id)}" style="display:block;width:100%;padding:10px;margin:6px 0 10px;">
-                      <button type="button" class="btn-primary" onclick="restoreMyRezultzSchoolRecovery()">Restore Missing School Records</button>
-                      <div id="saRecoveryRestoreFeedback" role="status" style="margin-top:8px;"></div>
-                    </div>
-                </div>`;
-            } catch (error) { if (box) box.innerHTML = `<p style="color:#b91c1c;">Preview failed: ${platformSafe(error.message)}</p>`; }
+        let myRezultzRecoveryItems = [];
+        let myRezultzRecoverySchoolId = '';
+        let myRezultzRecoverySelectedPaths = new Set();
+        let myRezultzRecoveryFilters = { query:'', kind:'all', className:'' };
+        function recoveryRecordLabel(item) {
+            const who = [item.studentName, item.admissionNo ? `Adm: ${item.admissionNo}` : '', item.className ? `Class: ${item.className}` : '', item.subject, item.exam].filter(Boolean).join(' · ');
+            return `${item.recordType.toUpperCase()} — ${who || item.label || item.collection} — ${item.path}`;
         }
-
-        async function restoreMyRezultzSchoolRecovery() {
+        async function loadMyRezultzRecoveryItems() {
             const backupId = document.getElementById('saRecoveryBackup')?.value || '';
-            const deletedId = document.getElementById('saRecoveryDeletedSchoolId')?.value.trim() || '';
-            const schoolId = deletedId || document.getElementById('saRecoverySchool')?.value || '';
-            const confirmation = document.getElementById('saRecoveryConfirmation')?.value || '';
-            const feedback = document.getElementById('saRecoveryRestoreFeedback');
-            if (!backupId || !schoolId) { if (feedback) feedback.textContent = 'Choose a backup and school first.'; return; }
-            if (confirmation !== `RESTORE SCHOOL ${schoolId}`) { if (feedback) feedback.textContent = `Type exactly: RESTORE SCHOOL ${schoolId}`; return; }
-            if (!confirm(`You are about to restore missing records for school ${schoolId}. Existing records will not be overwritten. Platform and payment records are excluded. Continue?`)) return;
-            if (feedback) feedback.textContent = 'Restoring missing school records. Keep this page open...';
+            const schoolId = document.getElementById('saRecoverySchool')?.value || '';
+            const box = document.getElementById('saRecoveryItems');
+            const preview = document.getElementById('saRecoveryPreview');
+            if (!backupId || !schoolId) { if (preview) preview.textContent = 'Select both a backup and school first.'; return; }
+            if (box) box.innerHTML = '<p>Reading the selected backup and checking current records...</p>';
             try {
-                const result = await communicationApi('/api/backups/recovery/restore', { method:'POST', body:JSON.stringify({ backupId, schoolId, confirmation }) });
-                if (feedback) feedback.innerHTML = `<strong>${platformSafe(result.message)}</strong><ul><li>Restored: ${Number(result.restoredRecords||0).toLocaleString()}</li><li>Skipped existing: ${Number(result.skippedExistingRecords||0).toLocaleString()}</li><li>Other, unclassified and platform records excluded: ${Number(result.excludedRecords||0).toLocaleString()}</li><li>Deleted school recreated: ${result.deletedSchoolRecreated ? 'Yes' : 'No'}</li></ul>`;
-                await loadMyRezultzRecoveryOptions();
-            } catch (error) { if (feedback) feedback.textContent = `Recovery failed: ${error.message}`; }
+                const data = await communicationApi('/api/backups/recovery/items', { method:'POST', body:JSON.stringify({ backupId, schoolId }) });
+                myRezultzRecoveryItems = data.items || [];
+                myRezultzRecoverySchoolId = schoolId;
+                myRezultzRecoverySelectedPaths.clear();
+                myRezultzRecoveryFilters = { query:'', kind:'all', className:'' };
+                if (preview) preview.innerHTML = `<p><strong>${myRezultzRecoveryItems.length.toLocaleString()}</strong> school-owned records found in backup <strong>${platformSafe(data.backupName)}</strong>. Missing records are selectable; existing records are shown but cannot be selected.</p>${data.truncated ? '<p style="color:#92400e;">The catalogue reached its display limit. Narrow your search and contact support before attempting a very large recovery.</p>' : ''}`;
+                renderMyRezultzRecoveryItems();
+            } catch (error) { if (box) box.innerHTML = `<p style="color:#b91c1c;">Could not load records: ${platformSafe(error.message)}</p>`; }
+        }
+        function renderMyRezultzRecoveryItems() {
+            const box = document.getElementById('saRecoveryItems');
+            if (!box) return;
+            const oldSearch = document.getElementById('saRecoverySearch');
+            const searchCaret = oldSearch && typeof oldSearch.selectionStart === 'number' ? oldSearch.selectionStart : null;
+            const query = (document.getElementById('saRecoverySearch')?.value ?? myRezultzRecoveryFilters.query).toLowerCase().trim();
+            const kind = document.getElementById('saRecoveryKind')?.value || myRezultzRecoveryFilters.kind || 'all';
+            const classFilter = (document.getElementById('saRecoveryClass')?.value ?? myRezultzRecoveryFilters.className).toLowerCase().trim();
+            myRezultzRecoveryFilters = { query, kind, className:classFilter };
+            const rows = myRezultzRecoveryItems.filter(item => {
+                const hay = [item.studentName,item.admissionNo,item.studentId,item.className,item.subject,item.exam,item.collection,item.path].join(' ').toLowerCase();
+                return (!query || hay.includes(query)) && (kind === 'all' || item.recordType === kind) && (!classFilter || String(item.className || '').toLowerCase() === classFilter);
+            });
+            const missing = rows.filter(x => !x.exists);
+            const classes = [...new Set(myRezultzRecoveryItems.map(x => x.className).filter(Boolean))].sort();
+            const htmlRows = rows.slice(0,1500).map((item,i) => `<tr><td><input type="checkbox" class="saRecoveryPick" data-path="${platformSafe(item.path)}" ${item.exists ? 'disabled' : ''} ${myRezultzRecoverySelectedPaths.has(item.path) ? 'checked' : ''} aria-label="Select ${platformSafe(item.label)}"></td><td>${platformSafe(item.recordType)}</td><td>${platformSafe(item.studentName || item.label || item.collection)}${item.admissionNo ? `<br><small>Admission: ${platformSafe(item.admissionNo)}</small>` : ''}</td><td>${platformSafe(item.className || '—')}</td><td>${platformSafe(item.subject || '—')}<br>${platformSafe(item.exam || '')}</td><td>${item.exists ? '<span style="color:#64748b;">Already exists — protected</span>' : '<strong style="color:#047857;">Missing — recoverable</strong>'}</td></tr>`).join('');
+            box.innerHTML = `<div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:#fff;">
+                <h4 style="margin:0 0 8px;">Choose exactly what to recover</h4>
+                <label for="saRecoverySearch">Search student name, admission number, class, subject or exam</label><input id="saRecoverySearch" type="search" oninput="renderMyRezultzRecoveryItems()" placeholder="e.g. ADM024 or Grade 9" style="width:100%;padding:10px;margin:6px 0 10px;">
+                <label for="saRecoveryKind">Record type</label><select id="saRecoveryKind" onchange="renderMyRezultzRecoveryItems()" style="width:100%;padding:10px;margin:6px 0 10px;"><option value="all">All record types</option><option value="student">Student profiles</option><option value="result">Marks and results</option><option value="class">Class records</option><option value="school-record">Other school records</option></select>
+                <label for="saRecoveryClass">Class filter</label><select id="saRecoveryClass" onchange="renderMyRezultzRecoveryItems()" style="width:100%;padding:10px;margin:6px 0 10px;"><option value="">All classes</option>${classes.map(c=>`<option value="${platformSafe(c)}">${platformSafe(c)}</option>`).join('')}</select>
+                <p><strong>${rows.length}</strong> matching records · <strong>${missing.length}</strong> missing and recoverable</p>
+                <button type="button" class="btn-secondary" onclick="selectVisibleMissingRecoveryItems()">Select all visible missing records</button>
+                <button type="button" class="btn-secondary" onclick="clearSelectedRecoveryItems()">Clear selection</button>
+                <div style="overflow-x:auto;margin-top:10px;"><table><thead><tr><th>Select</th><th>Type</th><th>Student / record</th><th>Class</th><th>Subject / exam</th><th>Live status</th></tr></thead><tbody>${htmlRows || '<tr><td colspan="6">No matching records.</td></tr>'}</tbody></table></div>
+                ${rows.length > 1500 ? '<p>Showing first 1,500 matching rows. Narrow your search to see the rest.</p>' : ''}
+                <div style="margin-top:12px;padding:12px;background:#fffbeb;border:1px solid #f59e0b;border-radius:8px;"><strong>Restore selected records only</strong><p>Choose one or more missing rows. Maximum 400 records per operation. Existing records are skipped; no conflicts are overwritten.</p><div id="saRecoverySelectedCount">0 selected</div><label for="saRecoverySelectedConfirmation">Confirmation phrase</label><input id="saRecoverySelectedConfirmation" type="text" autocomplete="off" style="width:100%;padding:10px;margin:6px 0 10px;" placeholder="RESTORE N RECORDS FOR SCHOOL_ID"><button type="button" class="btn-primary" onclick="restoreSelectedMyRezultzRecords()">Restore Selected Records</button><div id="saRecoverySelectedFeedback" role="status" style="margin-top:8px;"></div></div>
+            </div>`;
+            box.querySelectorAll('.saRecoveryPick').forEach(el => el.addEventListener('change', () => { if(el.checked) myRezultzRecoverySelectedPaths.add(el.dataset.path); else myRezultzRecoverySelectedPaths.delete(el.dataset.path); updateRecoverySelectedCount(); }));
+            const searchEl=document.getElementById('saRecoverySearch'); if(searchEl) { searchEl.value=myRezultzRecoveryFilters.query; if(searchCaret !== null) { searchEl.focus(); try { searchEl.setSelectionRange(searchCaret,searchCaret); } catch(_) {} } }
+            const kindEl=document.getElementById('saRecoveryKind'); if(kindEl) kindEl.value=myRezultzRecoveryFilters.kind;
+            const classEl=document.getElementById('saRecoveryClass'); if(classEl) classEl.value=myRezultzRecoveryFilters.className;
+            updateRecoverySelectedCount();
+        }
+        function selectVisibleMissingRecoveryItems() { document.querySelectorAll('#saRecoveryItems .saRecoveryPick:not(:disabled)').forEach(el => {el.checked = true; myRezultzRecoverySelectedPaths.add(el.dataset.path);}); updateRecoverySelectedCount(); }
+        function clearSelectedRecoveryItems() { myRezultzRecoverySelectedPaths.clear(); document.querySelectorAll('#saRecoveryItems .saRecoveryPick').forEach(el => el.checked = false); updateRecoverySelectedCount(); }
+        function selectedRecoveryPaths() { return [...myRezultzRecoverySelectedPaths]; }
+        function updateRecoverySelectedCount() { const el=document.getElementById('saRecoverySelectedCount'); if(el) el.textContent=`${myRezultzRecoverySelectedPaths.size} selected`; }
+        async function restoreSelectedMyRezultzRecords() {
+            const backupId = document.getElementById('saRecoveryBackup')?.value || '';
+            const schoolId = myRezultzRecoverySchoolId;
+            const paths = selectedRecoveryPaths();
+            const confirmation = document.getElementById('saRecoverySelectedConfirmation')?.value || '';
+            const feedback = document.getElementById('saRecoverySelectedFeedback');
+            const expected = `RESTORE ${paths.length} RECORDS FOR ${schoolId}`;
+            if (!paths.length || paths.length > 400) { if(feedback) feedback.textContent='Select between 1 and 400 missing records.'; return; }
+            if (confirmation !== expected) { if(feedback) feedback.textContent=`Type exactly: ${expected}`; return; }
+            if (!confirm(`Restore only these ${paths.length} selected records for ${schoolId}? Existing records and all platform/payment data remain untouched.`)) return;
+            if(feedback) feedback.textContent='Restoring selected records. Keep this page open...';
+            try {
+                const result = await communicationApi('/api/backups/recovery/restore-selected', { method:'POST', body:JSON.stringify({ backupId, schoolId, selectedPaths:paths, confirmation }) });
+                if(feedback) feedback.innerHTML=`<strong>${platformSafe(result.message)}</strong><ul><li>Selected: ${Number(result.selectedRecords||0)}</li><li>Restored: ${Number(result.restoredRecords||0)}</li><li>Already existed and skipped: ${Number(result.skippedExistingRecords||0)}</li><li>Failed: ${Number(result.failedRecords||0)}</li></ul>`;
+                await loadMyRezultzRecoveryItems();
+            } catch(error) { if(feedback) feedback.textContent=`Recovery failed: ${error.message}`; }
         }
 
         function platformSafe(value) { return communicationSafeText(value == null ? '' : value); }
