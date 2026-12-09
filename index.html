@@ -2954,6 +2954,17 @@ body{
                             <button type="button" class="btn-primary" onclick="createMyRezultzBackup()">Create Backup Now</button>
                             <button type="button" class="btn-secondary" onclick="loadMyRezultzBackupHistory()">Refresh Backup History</button>
                             <div id="saBackupFeedback" role="status" style="margin-top:12px;"></div>
+                            <div style="margin-top:20px;padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;">
+                                <h4 style="margin:0 0 8px;">Single School Recovery — Preview</h4>
+                                <p style="font-size:13px;color:#64748b;">Choose a backup and the affected school to inspect records. This stage is read-only; it will not restore or overwrite anything.</p>
+                                <label for="saRecoveryBackup">Backup file</label>
+                                <select id="saRecoveryBackup" style="display:block;width:100%;padding:10px;margin:6px 0 12px;"><option value="">Load backup history first</option></select>
+                                <label for="saRecoverySchool">Affected school</label>
+                                <select id="saRecoverySchool" style="display:block;width:100%;padding:10px;margin:6px 0 12px;"><option value="">Load schools first</option></select>
+                                <button type="button" class="btn-secondary" onclick="loadMyRezultzRecoveryOptions()">Load Backups and Schools</button>
+                                <button type="button" class="btn-primary" onclick="previewMyRezultzSchoolRecovery()">Preview Selected School</button>
+                                <div id="saRecoveryPreview" role="status" style="margin-top:12px;">No recovery preview has been run.</div>
+                            </div>
                             <div id="saBackupHistory" class="table-responsive" style="margin-top:14px;">Backup history has not been loaded.</div>
                         </div>
                     </div>
@@ -5276,6 +5287,43 @@ body{
                 if (!box) return;
                 box.innerHTML = rows.length ? `<table><thead><tr><th>Backup file</th><th>Created</th><th>Size</th><th>Open</th></tr></thead><tbody>${rows.map(item => `<tr><td>${platformSafe(item.name)}</td><td>${platformDate(item.createdTime)}</td><td>${(Number(item.size || 0) / 1048576).toFixed(2)} MB</td><td>${item.webViewLink ? `<a href="${platformSafe(item.webViewLink)}" target="_blank" rel="noopener">Open Drive</a>` : '—'}</td></tr>`).join('')}</tbody></table>` : 'No backups have been created yet.';
             } catch (error) { if (box) box.textContent = error.message; }
+        }
+
+        async function loadMyRezultzRecoveryOptions() {
+            const backupSelect = document.getElementById('saRecoveryBackup');
+            const schoolSelect = document.getElementById('saRecoverySchool');
+            const box = document.getElementById('saRecoveryPreview');
+            if (box) box.textContent = 'Loading backup files and registered schools...';
+            try {
+                const [backupData, schoolData] = await Promise.all([
+                    communicationApi('/api/backups/list'),
+                    communicationApi('/api/schools')
+                ]);
+                if (backupSelect) backupSelect.innerHTML = '<option value="">Select a backup</option>' + (backupData.backups || []).map(b => `<option value="${platformSafe(b.id)}">${platformSafe(b.name)} — ${platformDate(b.createdTime)}</option>`).join('');
+                if (schoolSelect) schoolSelect.innerHTML = '<option value="">Select a school</option>' + (schoolData.schools || []).map(s => `<option value="${platformSafe(s.id)}">${platformSafe(s.name || s.id)} (${platformSafe(s.id)})</option>`).join('');
+                if (box) box.textContent = `Loaded ${(backupData.backups || []).length} backup(s) and ${(schoolData.schools || []).length} school(s).`;
+            } catch (error) { if (box) box.textContent = `Could not load recovery options: ${error.message}`; }
+        }
+        async function previewMyRezultzSchoolRecovery() {
+            const backupId = document.getElementById('saRecoveryBackup')?.value || '';
+            const schoolId = document.getElementById('saRecoverySchool')?.value || '';
+            const box = document.getElementById('saRecoveryPreview');
+            if (!backupId || !schoolId) { if (box) box.textContent = 'Select both a backup file and a school first.'; return; }
+            if (box) box.textContent = 'Inspecting backup. No Firebase records will be changed...';
+            try {
+                const data = await communicationApi('/api/backups/recovery/preview', { method:'POST', body:JSON.stringify({ backupId, schoolId }) });
+                const rows = Object.entries(data.byCollection || {});
+                const list = rows.length ? `<ul>${rows.map(([name,count]) => `<li><strong>${platformSafe(name)}:</strong> ${Number(count).toLocaleString()}</li>`).join('')}</ul>` : '<p>No directly attributed records were found.</p>';
+                box.innerHTML = `<div style="background:#fff;padding:12px;border:1px solid #cbd5e1;border-radius:8px;">
+                    <p><strong>School:</strong> ${platformSafe(data.school?.name)} (${platformSafe(data.school?.id)})</p>
+                    <p><strong>Backup:</strong> ${platformSafe(data.backup?.name)}</p>
+                    <p><strong>Directly matched records:</strong> ${Number(data.matchedRecords || 0).toLocaleString()}</p>
+                    <p><strong>Unclassified records in whole backup:</strong> ${Number(data.unclassifiedRecords || 0).toLocaleString()}</p>
+                    ${list}
+                    <p style="color:#92400e;background:#fffbeb;padding:10px;border-radius:8px;">${platformSafe(data.warning)}</p>
+                    <strong>Restore is not enabled in this stage.</strong>
+                </div>`;
+            } catch (error) { if (box) box.innerHTML = `<p style="color:#b91c1c;">Preview failed: ${platformSafe(error.message)}</p>`; }
         }
 
         function platformSafe(value) { return communicationSafeText(value == null ? '' : value); }
