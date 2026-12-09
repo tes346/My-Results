@@ -2653,6 +2653,61 @@ body{
 }
 </style>
 
+
+<style id="myrezultz-live-welcome-and-copyright">
+/* Live moving welcome ticker for Headteacher and Super Admin portals. */
+#adminView .mz-announcement,
+#superAdminView .mz-announcement {
+  display:block !important; position:relative !important;
+  width:100% !important; height:31px !important; min-height:31px !important;
+  overflow:hidden !important; white-space:nowrap !important;
+  background:transparent !important; color:#fff !important;
+  margin:0 !important; padding:0 !important;
+}
+#adminView .mz-announcement-track,
+#superAdminView .mz-announcement-track {
+  display:inline-flex !important; position:relative !important;
+  width:max-content !important; max-width:none !important; flex:0 0 auto !important;
+  white-space:nowrap !important; will-change:transform;
+  animation:mzPortalTickerMove2026 18s linear infinite !important;
+  animation-play-state:running !important;
+}
+#adminView .mz-announcement-track span,
+#superAdminView .mz-announcement-track span {
+  display:inline-block !important; flex:0 0 auto !important;
+  margin:0 !important; padding:3px 12px !important;
+  background:#df4638 !important; color:#fff !important;
+  font-family:Arial,Helvetica,sans-serif !important;
+  font-size:18px !important; line-height:25px !important;
+  font-weight:700 !important; letter-spacing:0 !important; white-space:nowrap !important;
+}
+@keyframes mzPortalTickerMove2026 {
+  0% { transform:translate3d(100vw,0,0); }
+  100% { transform:translate3d(-100%,0,0); }
+}
+/* Copyright strip: white background, bold dark copyright, blue brand/company text. */
+.mz-portal-footer {
+  display:block !important; width:100% !important; box-sizing:border-box !important;
+  margin-top:28px !important; padding:16px 12px !important;
+  text-align:center !important; color:#333 !important; background:#fff !important;
+  border-top:1px solid #e5e5e5 !important;
+  font-family:Arial,Helvetica,sans-serif !important; font-size:14px !important;
+  font-weight:400 !important; letter-spacing:0 !important; line-height:1.5 !important;
+}
+.mz-portal-footer .mz-footer-copy { color:#333 !important; font-weight:700 !important; }
+.mz-portal-footer .mz-footer-brand,
+.mz-portal-footer .mz-footer-company { color:#2798c2 !important; font-weight:700 !important; }
+.mz-portal-footer .mz-footer-powered { color:#333 !important; font-weight:400 !important; }
+@media (max-width:600px) {
+  #adminView .mz-announcement-track span,
+  #superAdminView .mz-announcement-track span {
+    font-size:15px !important; line-height:21px !important; padding:3px 10px !important;
+  }
+  .mz-portal-footer { font-size:12px !important; line-height:1.5 !important; padding:13px 8px !important; }
+}
+@media print { .mz-announcement,.mz-portal-footer { display:none !important; } }
+</style>
+
 </head>
 <body>
 
@@ -2673,7 +2728,7 @@ body{
                         <label for="userRole">Login As</label>
                         <select id="userRole" onchange="handleRoleChange(this.value)">
                             <option value="admin">Headteacher / Administrator</option>
-                            <option value="superadmin">Support Staff</option>
+                            <option value="superadmin">Super Admin</option>
                             <option value="teacher">Teacher</option>
                             <option value="student">Student / Parent Portal</option>
                         </select>
@@ -2777,6 +2832,8 @@ body{
                     <p id="superAdminNameDisplay">Super Admin</p>
                 </div>
             </div>
+<div class="mz-announcement" role="status"><div class="mz-announcement-track"><span>Welcome to the new school results portal. For any assistance, contact the Support Staff Department. Thank you.</span></div></div>
+
 
             <div id="superAdminSidebar" class="portal-sidebar admin-grid">
                 <div class="sidebar-brand">🎓 <span>MyRezultz</span></div>
@@ -2792,6 +2849,7 @@ body{
                 <div class="admin-card" onclick="openSuperAdminSection('saTabInterventions')"><div class="icon">🛠️</div><div class="title">School Intervention Centre</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabSecurityAudit')"><div class="icon">🛡️</div><div class="title">Security & Audit Centre</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabMaintenance')"><div class="icon">🚧</div><div class="title">Maintenance Mode</div></div>
+                <div class="admin-card" onclick="openSuperAdminSection('saTabBackups')"><div class="icon">☁️</div><div class="title">Automatic Backup</div></div>
                 <div class="admin-card sidebar-logout-card" onclick="logout()"><div class="icon">🚪</div><div class="title">Logout</div></div>
             </div>
 
@@ -2810,14 +2868,14 @@ body{
                     <div class="picture-action-icon">📖</div><div class="picture-action-title">MANUALS</div>
                 </div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabAnnouncements')">
-                   <div class="picture-action-icon">📢</div><div class="picture-action-title">UPDATE / ANNOUNCEMENT <span id="saAnnouncementBadge" class="notification-badge" style="display:none;">0</span></div>
-                </div>
+                    <div class="picture-action-icon">📢</div><div class="picture-action-title">UPDATE / ANNOUNCEMENT <span id="saAnnouncementBadge" class="notification-badge" style="display:none;">0</span></div>
                 </div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabCommunication')"><div class="picture-action-icon">💬</div><div class="picture-action-title">Communication / Messaging <span id="saMessagesBadge" class="notification-badge" style="display:none;">0</span></div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabPlatformStats')"><div class="picture-action-icon">📊</div><div class="picture-action-title">Super Admin Centre</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabInterventions')"><div class="picture-action-icon">🛠️</div><div class="picture-action-title">School Intervention Centre</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabSecurityAudit')"><div class="picture-action-icon">🛡️</div><div class="picture-action-title">Security & Audit Centre</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabMaintenance')"><div class="picture-action-icon">🚧</div><div class="picture-action-title">Maintenance Mode</div></div>
+                <div class="picture-action" onclick="openSuperAdminSection('saTabBackups')"><div class="picture-action-icon">☁️</div><div class="picture-action-title">Automatic Backup</div></div>
             </div>
 
             <div id="superAdminSectionsContainer" style="display: none;">
@@ -2901,6 +2959,17 @@ body{
                         <div class="auth-form-group"><label for="saMaintenanceEnd">Scheduled end (optional)</label><input type="datetime-local" id="saMaintenanceEnd"></div>
                         <button type="button" class="btn-primary" onclick="saveMaintenanceSettings()">Save Maintenance Settings</button>
                         <p id="saMaintenanceFeedback" class="msg" style="display:block;text-align:left;" aria-live="polite"></p>
+                    </div>
+
+                    <div id="saTabBackups" class="tab-pane">
+                        <h3>Google Drive Backup</h3>
+                        <p style="color:#64748b;margin:8px 0 14px;line-height:1.5;">Create a protected snapshot of MyRezultz Firestore records and view backup files saved in your Google Drive folder. Only the authorized Super Admin can access these controls.</p>
+                        <div style="padding:12px;border:1px solid #f59e0b;border-radius:10px;background:#fffbeb;color:#92400e;font-size:12px;line-height:1.5;margin-bottom:14px;">Important: this first backup version saves database records and a list of Cloudinary media references. It does not copy the actual images/videos stored in Cloudinary, and restore/scheduled backups are not enabled yet.</div>
+                        <button type="button" id="saCreateBackupBtn" class="btn-success" onclick="createMyRezultzBackup()">Create Backup Now</button>
+                        <button type="button" class="btn-secondary" style="margin-left:6px;" onclick="loadMyRezultzBackups()">Refresh History</button>
+                        <p id="saBackupFeedback" class="msg" style="display:block;text-align:left;" aria-live="polite"></p>
+                        <h4 style="margin:20px 0 8px;">Backup History</h4>
+                        <div id="saBackupHistory" class="table-responsive">Open this section to load backup history.</div>
                     </div>
 
                     <div id="saTabPaymentControl" class="tab-pane">
@@ -3008,7 +3077,9 @@ body{
                 </div>
             </div>
         </div>
-    </div>
+    
+<footer class="mz-portal-footer"><span class="mz-footer-copy">Copyright © 2026 </span><span class="mz-footer-brand">My Results Portal.</span> <span class="mz-footer-powered">Powered by </span><span class="mz-footer-company">Tech Web Solutions Limited.</span></footer>
+</div>
 
     <!-- MODAL FOR SUPER ADMIN SCHOOL DETAILS -->
     <div id="schoolDetailsModal" class="modal">
@@ -3041,6 +3112,14 @@ body{
                 </div>
                 <button type="button" id="pendingAdminLogout" class="btn-danger" onclick="logout()" style="display:none;">Logout</button>
             </div>
+
+<div class="mz-announcement" role="status">
+    <div class="mz-announcement-track">
+        <span>Welcome to the new school results portal. For any assistance, contact the Support Staff Department. Thank you.</span>
+    </div>
+</div>
+
+
 
             <div id="pendingVerificationNotice" class="dashboard-card" style="display: none; text-align: center; padding: 40px 20px; background: #fff8e6; border: 1px solid #ffe082;">
                 <div style="font-size: 50px; margin-bottom: 15px;">⏳</div>
@@ -3193,6 +3272,9 @@ body{
                 </div>
                 <div class="admin-card" onclick="openAdminSection('tabCommunication')"><div class="icon">💬</div><div class="title">Communication / Messaging</div></div>
                 <div class="admin-card" onclick="openAdminSection('tabInterventionCentre')"><div class="icon">🛠️</div><div class="title">School Intervention Centre</div></div>
+                <div class="admin-card picture-sidebar-logout" onclick="logout()">
+                    <div class="icon">⇥</div><div class="title">Logout</div>
+                </div>
             <div class="admin-card sidebar-logout-card" onclick="logout()">
                     <div class="icon">🚪</div><div class="title">Logout</div>
                 </div>
@@ -3342,13 +3424,13 @@ body{
 
                     <div id="tabBulkReg" class="tab-pane">
                         <h3>Bulk Student Registration</h3>
-                        <p style="font-size:13px; color:#64748b; margin-bottom:14px;">Upload a PDF class list. The PDF must contain Admission Number and Student Name headings. Serial Number is optional and columns may appear in any order.</p>
+                        <p style="font-size:13px; color:#64748b; margin-bottom:14px;">Upload a PDF class list. The PDF must contain Admission Number and Student Name headings. Gender is optional; use Male/Female (or M/F). Missing gender is saved blank. Serial Number is optional and columns may appear in any order.</p>
                         <div class="auth-form-group" id="bulkPathwayGroup" style="display:none;"><label>Select Pathway</label><select id="bulkPathwaySelect"></select></div>
                         <div class="auth-form-group"><label>Select Class</label><select id="bulkClassSelect"></select></div>
                         <div class="auth-form-group"><label>Select Academic Year</label><select id="bulkYearInput"><option value="">-- Select Academic Year --</option></select></div>
                         <div class="upload-box">
                             <input type="file" id="bulkFileInput" accept="application/pdf,.pdf" />
-                            <p style="font-size:11px; color:#64748b; margin-top:8px;">PDF only. Required columns: Admission Number and Student Name. Serial Number is optional.</p>
+                            <p style="font-size:11px; color:#64748b; margin-top:8px;">PDF only. Required: Admission Number and Student Name. Optional: Gender (Male/Female or M/F) and Serial Number. Missing gender is saved blank.</p>
                             <button class="btn-primary" style="margin-top:12px; max-width:200px;" onclick="processBulkRegistration()">Upload & Register Class List</button>
                         </div>
                         <div id="bulkRegistrationStatus" style="margin-top:12px;"></div>
@@ -3456,10 +3538,12 @@ body{
                     </div>
 
                     <div id="tabAnalytics" class="tab-pane">
-                        <h3>Analytics & Performance Tracking</h3>
-                        <div class="auth-form-group">
-                            <label>Select Exam</label>
-                            <select id="analyticsExamSelect" onchange="loadAnalyticsForExam(this.value)"></select>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+                            <div><h3 style="margin:0;">Analytics & Trends</h3><p id="analyticsPeriodLabel" style="margin:5px 0 0;color:#64748b;font-size:13px;">Current term performance</p></div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <select id="analyticsGradeSelect" aria-label="Select Grade" onchange="loadAnalyticsForExam(document.getElementById('analyticsExamSelect')?.value||'')" style="min-width:130px;"><option value="">All Classes</option></select>
+                                <select id="analyticsExamSelect" aria-label="Select Exam" onchange="loadAnalyticsForExam(this.value)" style="min-width:150px;"><option value="">Current Term</option></select>
+                            </div>
                         </div>
                         <div id="analyticsContent" style="margin-top:16px;"></div>
                     </div>
@@ -3544,6 +3628,7 @@ body{
                         <form id="studentForm" style="margin-top:12px;" onsubmit="enrollStudent(event)">
                             <div class="auth-form-group"><label>Admission No</label><input type="text" id="sAdm" required></div>
                             <div class="auth-form-group"><label>Full Name</label><input type="text" id="sName" required></div>
+                            <div class="auth-form-group"><label>Gender</label><div style="display:flex;gap:22px;align-items:center;"><label style="display:flex;gap:7px;align-items:center;font-weight:normal;"><input type="radio" name="sGender" value="Male"> Male</label><label style="display:flex;gap:7px;align-items:center;font-weight:normal;"><input type="radio" name="sGender" value="Female"> Female</label></div></div>
                             <div class="auth-form-group"><label>Class</label><select id="sClassSelect" required></select></div>
                             <div class="auth-form-group" id="studentPathwayGroup" style="display:none;"><label>Pathway</label><select id="sPathwaySelect"></select></div>
                             <div class="auth-form-group"><label>Entry Term</label>
@@ -3612,6 +3697,10 @@ body{
                             <label>Select Class to View Registered Students</label>
                             <select id="classListSelect" onchange="loadClassListDetails(this.value)"></select>
                         </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+                            <button type="button" class="btn-secondary" onclick="printSelectedClassList('normal','admin')">🖨️ Print Normal Class List</button>
+                            <button type="button" class="btn-primary" onclick="printSelectedClassList('score','admin')">📝 Print Score Sheet</button>
+                        </div>
                         <div id="classListContainer" class="table-responsive" style="margin-top:16px;"></div>
                     </div>
 
@@ -3668,7 +3757,9 @@ body{
                 </div>
             </div>
         </div>
-    </div>
+    
+<footer class="mz-portal-footer"><span class="mz-footer-copy">Copyright © 2026 </span><span class="mz-footer-brand">My Results Portal.</span> <span class="mz-footer-powered">Powered by </span><span class="mz-footer-company">Tech Web Solutions Limited.</span></footer>
+</div>
 
     <!-- 3. TEACHER DASHBOARD VIEW -->
     <div id="teacherView" class="view-screen">
@@ -3683,6 +3774,8 @@ body{
                     ⏱️ <span id="teacherDeadlineCountdown">Marks Entry Closes in: Loading...</span>
                 </div>
             </div>
+
+
 
             <div id="teacherSidebar" class="portal-sidebar admin-grid">
                 <div class="sidebar-brand">🎓 <span>MyRezultz</span></div>
@@ -3713,8 +3806,7 @@ body{
                     <div class="picture-action-icon">📖</div><div class="picture-action-title">MANUALS</div>
                 </div>
                 <div class="picture-action" onclick="openTeacherSection('tTabAnnouncements')">
-                    <div class="picture-action-icon">📢</div><div class="picture-action-title">UPDATE / ANNOUNCEMENT <span id="teacherAnnouncementBadge" class="notification-badge" style="display:none;">0</span></d
-                </div>
+                    <div class="picture-action-icon">📢</div><div class="picture-action-title">UPDATE / ANNOUNCEMENT <span id="teacherAnnouncementBadge" class="notification-badge" style="display:none;">0</span></div>
                 </div>
             </div>
 
@@ -3757,6 +3849,10 @@ body{
                             <label>Select Class</label>
                             <select id="tClassListSelect" onchange="loadTeacherClassList(this.value)"></select>
                         </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+                            <button type="button" class="btn-secondary" onclick="printSelectedClassList('normal','teacher')">🖨️ Print Normal Class List</button>
+                            <button type="button" class="btn-primary" onclick="printSelectedClassList('score','teacher')">📝 Print Score Sheet</button>
+                        </div>
                         <div id="tClassListContainer" class="table-responsive" style="margin-top:16px;"></div>
                     </div>
 
@@ -3793,7 +3889,9 @@ body{
                 </div>
             </div>
         </div>
-    </div>
+    
+<footer class="mz-portal-footer"><span class="mz-footer-copy">Copyright © 2026 </span><span class="mz-footer-brand">My Results Portal.</span> <span class="mz-footer-powered">Powered by </span><span class="mz-footer-company">Tech Web Solutions Limited.</span></footer>
+</div>
 
     <!-- 4. STUDENT / PARENT PORTAL VIEW -->
     <div id="studentView" class="view-screen">
@@ -3805,11 +3903,15 @@ body{
                 </div>
                 <button class="btn-danger" onclick="logout()">Logout</button>
             </div>
+
+
             <div class="dashboard-card">
                 <div id="studentPortalContent"></div>
             </div>
         </div>
-    </div>
+    
+<footer class="mz-portal-footer"><span class="mz-footer-copy">Copyright © 2026 </span><span class="mz-footer-brand">My Results Portal.</span> <span class="mz-footer-powered">Powered by </span><span class="mz-footer-company">Tech Web Solutions Limited.</span></footer>
+</div>
 
     <!-- MODAL FOR DOWNLOAD/PRINT SCOPE -->
     <div id="optionModal" class="modal">
@@ -4974,6 +5076,7 @@ body{
             if (tabId === 'saTabInterventions') loadInterventionCases(true);
             if (tabId === 'saTabSecurityAudit') loadSecurityAuditCentre();
             if (tabId === 'saTabMaintenance') loadMaintenanceSettings();
+            if (tabId === 'saTabBackups') loadMyRezultzBackups();
             if (tabId === 'saTabPaymentControl') { loadGlobalPaymentStatus(); loadAuditPaymentFee(); loadSupportActivationSchoolOptions(); }
             if (tabId === 'saTabManuals') loadManuals('superAdminManualsContainer');
             if (tabId === 'saTabAnnouncements') loadAnnouncements('superAdminAnnouncementsContainer', true);
@@ -5295,6 +5398,57 @@ body{
                 if (feedback) feedback.textContent = data.message || 'Maintenance settings saved.';
                 await loadMaintenanceSettings();
             } catch (e) { if (feedback) feedback.textContent = 'Could not save: ' + e.message; }
+        }
+
+        async function backupApi(path, options = {}) {
+            if (!auth.currentUser) throw new Error('Please sign in again.');
+            const token = await auth.currentUser.getIdToken(true);
+            const response = await fetch(PAYMENT_SERVER_URL.replace(/\/$/, '') + path, {
+                ...options,
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token, ...(options.headers || {}) }
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok || !data.success) throw new Error(data.message || `Backup request failed (HTTP ${response.status}).`);
+            return data;
+        }
+
+        async function loadMyRezultzBackups() {
+            const box = document.getElementById('saBackupHistory');
+            const feedback = document.getElementById('saBackupFeedback');
+            if (box) box.textContent = 'Loading backup history...';
+            try {
+                const data = await backupApi('/api/backups/list');
+                const backups = data.backups || [];
+                if (!box) return;
+                if (!backups.length) { box.innerHTML = '<p style="padding:12px;">No backups found in the configured Google Drive folder.</p>'; return; }
+                box.innerHTML = '<table><thead><tr><th>Backup file</th><th>Date created</th><th>Size</th></tr></thead><tbody>' + backups.map(file => {
+                    const date = file.createdTime ? new Date(file.createdTime).toLocaleString() : 'Unknown';
+                    const size = file.size ? (file.size / 1024 / 1024).toFixed(2) + ' MB' : '—';
+                    const safeName = String(file.name || 'Backup').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+                    return `<tr><td>${safeName}</td><td>${date}</td><td>${size}</td></tr>`;
+                }).join('') + '</tbody></table>';
+                if (feedback && !feedback.textContent) feedback.textContent = '';
+            } catch (error) {
+                if (box) box.textContent = 'Could not load backup history: ' + error.message;
+            }
+        }
+
+        async function createMyRezultzBackup() {
+            const button = document.getElementById('saCreateBackupBtn');
+            const feedback = document.getElementById('saBackupFeedback');
+            if (!confirm('Create a new MyRezultz database backup in Google Drive now? This does not change school records or payment settings.')) return;
+            if (button) { button.disabled = true; button.textContent = 'Creating backup...'; }
+            if (feedback) { feedback.className = 'msg'; feedback.style.display = 'block'; feedback.textContent = 'Collecting Firestore records and uploading the backup. Please keep this page open.'; }
+            try {
+                const data = await backupApi('/api/backups/create', { method: 'POST', body: '{}' });
+                const b = data.backup || {};
+                if (feedback) { feedback.className = 'msg msg-success'; feedback.textContent = `Success: ${data.message} ${b.documentCount || 0} database records saved. Cloudinary references: ${b.cloudinaryAssetReferences || 0}.`; }
+                await loadMyRezultzBackups();
+            } catch (error) {
+                if (feedback) { feedback.className = 'msg msg-error'; feedback.textContent = 'Backup failed: ' + error.message; }
+            } finally {
+                if (button) { button.disabled = false; button.textContent = 'Create Backup Now'; }
+            }
         }
 
         async function recordFailedLogin(email, reason, role) {
@@ -5891,6 +6045,8 @@ body{
         function showStudentPortalTab(tab) {
             const r=document.getElementById('studentResultsPanel'), m=document.getElementById('studentMaterialsPanel'), welcome=document.getElementById('studentDashboardWelcome'); if(!r||!m)return;
             const show=tab==='materials';
+            const studentAnnouncement=document.querySelector('#studentView .mz-announcement');
+            if(studentAnnouncement) studentAnnouncement.style.display='none';
             r.style.display=show?'none':'block';
             m.style.display=show?'block':'none';
             if(welcome)welcome.style.display='none';
@@ -5997,7 +6153,130 @@ body{
                     <title>Student Report</title>
                     <style>${styles}\n${reportPrintStyles}</style>
                 </head>
-                <body>${report.outerHTML}</body>
+                <body>${report.outerHTML}
+<style id="myrezultz-professional-background">
+/* MYREZULTZ PROFESSIONAL BACKGROUND — visual styling only */
+:root {
+  --mz-bg-navy: #061b3a;
+  --mz-bg-blue: #0b4b91;
+  --mz-bg-sky: #eaf3ff;
+  --mz-bg-line: rgba(255,255,255,.32);
+}
+
+/* Login, registration and password screens */
+body:has(#authView) {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(41,145,255,.34) 0, transparent 34%),
+    radial-gradient(ellipse at 88% 82%, rgba(30,201,190,.19) 0, transparent 32%),
+    linear-gradient(135deg, #061b3a 0%, #0b376b 48%, #0b5a9b 100%) !important;
+  background-attachment: fixed !important;
+}
+#authView {
+  background:
+    radial-gradient(circle at 8% 15%, rgba(255,255,255,.10) 0 1px, transparent 2px),
+    radial-gradient(circle at 92% 78%, rgba(255,255,255,.09) 0 1px, transparent 2px);
+  background-size: 34px 34px, 42px 42px;
+}
+#authView .auth-wrapper {
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(37,145,255,.20), transparent 42%),
+    radial-gradient(ellipse at 88% 85%, rgba(18,184,176,.13), transparent 38%),
+    linear-gradient(135deg, rgba(239,247,255,.97), rgba(225,239,255,.94)) !important;
+  border: 1px solid rgba(255,255,255,.42);
+}
+#authView .auth-card-main {
+  background: rgba(255,255,255,.96) !important;
+  box-shadow: 0 24px 70px rgba(0,15,45,.28) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Consistent branded background across every logged-in portal */
+#superAdminView,
+#adminView,
+#teacherView,
+#studentView {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 92% 7%, rgba(48,139,230,.13), transparent 32%),
+    radial-gradient(ellipse at 5% 94%, rgba(14,165,166,.09), transparent 30%),
+    linear-gradient(135deg, #edf5ff 0%, #f7faff 48%, #e9f2fc 100%) !important;
+  background-attachment: fixed !important;
+}
+#superAdminView .app-container,
+#adminView .app-container,
+#teacherView .app-container,
+#studentView .app-container {
+  background: transparent !important;
+}
+
+/* Subtle branded texture behind the working area */
+#superAdminView .app-container,
+#adminView .app-container,
+#teacherView .app-container {
+  position: relative;
+  isolation: isolate;
+}
+#superAdminView .app-container::after,
+#adminView .app-container::after,
+#teacherView .app-container::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  top: 0;
+  right: 0;
+  width: min(48vw, 620px);
+  height: 330px;
+  background: radial-gradient(ellipse at top right, rgba(34,126,220,.10), transparent 68%);
+}
+
+/* Keep panels crisp and readable against the new background */
+#superAdminView .dashboard-card,
+#adminView .dashboard-card,
+#teacherView .dashboard-card,
+#studentView .dashboard-card {
+  background: rgba(255,255,255,.96) !important;
+  backdrop-filter: blur(5px);
+}
+#superAdminView .header,
+#adminView .header,
+#teacherView .header,
+#studentView .header {
+  background: rgba(255,255,255,.96) !important;
+}
+
+/* Mobile: avoid fixed-background repaint issues and preserve scrolling */
+@media (max-width: 768px) {
+  body:has(#authView) { background-attachment: scroll !important; }
+  #superAdminView, #adminView, #teacherView, #studentView {
+    background-attachment: scroll !important;
+  }
+}
+@media print {
+  body:has(#authView),
+  #superAdminView, #adminView, #teacherView, #studentView,
+  #superAdminView .app-container, #adminView .app-container,
+  #teacherView .app-container, #studentView .app-container {
+    background: #fff !important;
+  }
+}
+</style>
+
+
+<style id="myrezultz-announcement-footer">
+.mz-announcement{width:100%;overflow:hidden;white-space:nowrap;background:transparent;color:#fff;min-height:0;display:flex;align-items:center;position:relative;margin:0;padding:0}
+.mz-announcement-track{display:inline-flex;width:max-content;flex:0 0 auto;will-change:transform;animation:mz-announcement-scroll 12s linear infinite !important;}
+.mz-announcement-track span{display:inline-block;margin:0;padding:3px 12px;background:#df4638;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:24px;font-weight:700;letter-spacing:0}
+@keyframes mz-announcement-scroll{0%{transform:translateX(100vw)}100%{transform:translateX(-100%)}}
+.mz-portal-footer{width:100%;box-sizing:border-box;margin-top:28px;padding:16px 12px;text-align:center;color:#333;background:#fff;border-top:1px solid #e5e5e5;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;letter-spacing:0;line-height:1.5}
+.mz-portal-footer .mz-footer-copy{font-weight:700;color:#333}
+.mz-portal-footer .mz-footer-brand{color:#2798c2;font-weight:700}
+.mz-portal-footer .mz-footer-powered{color:#333}
+.mz-portal-footer .mz-footer-company{color:#2798c2;font-weight:700}
+@media(max-width:600px){.mz-announcement{min-height:0}.mz-announcement-track span{font-size:15px;line-height:21px;padding:3px 10px}.mz-portal-footer{font-size:12px;line-height:1.5;padding:13px 8px}}
+@media print{.mz-announcement,.mz-portal-footer{display:none!important}}
+</style>
+</body>
                 </html>`;
         }
 
@@ -6757,9 +7036,10 @@ body{
             const pathway=isSeniorSchool()?document.getElementById("sPathwaySelect").value:"";
             const term=document.getElementById("sTermSelect").value;
             const year=document.getElementById("sYearSelect").value;
+            const gender=document.querySelector('input[name="sGender"]:checked')?.value||"";
             if(!adm||!name||!className||(isSeniorSchool()&&!pathway)){alert("Complete the required student details and select a pathway for Senior school.");return;}
             try{
-                const studentRecord={schoolId:currentSchoolId,admissionNo:adm,name,class:className,term,year,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+                const studentRecord={schoolId:currentSchoolId,admissionNo:adm,name,gender,class:className,term,year,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
                 if(isSeniorSchool()){
                     const subjectsSnap=await db.collection("subjects").where("schoolId","==",currentSchoolId).get();
                     const subjects=selectedPathwaySubjects(pathway,subjectsSnap.docs);
@@ -8408,6 +8688,60 @@ body{
             });
         }
 
+        function printSelectedClassList(mode, audience) {
+            const selectId = audience === 'teacher' ? 'tClassListSelect' : 'classListSelect';
+            const containerId = audience === 'teacher' ? 'tClassListContainer' : 'classListContainer';
+            const select = document.getElementById(selectId);
+            const container = document.getElementById(containerId);
+            const className = select ? String(select.value || '').trim() : '';
+            if (!className) { alert('Please select a class first.'); return; }
+            const table = container ? container.querySelector('table') : null;
+            if (!table) { alert('Load the class list before printing.'); return; }
+
+            // Both current class-list tables place the student name in the second column.
+            const names = Array.from(table.querySelectorAll('tbody tr'))
+                .map(row => (row.cells[1]?.textContent || '').trim())
+                .filter(Boolean);
+            if (!names.length) { alert('There are no student names to print.'); return; }
+
+            const title = mode === 'score' ? 'Class Score Sheet' : 'Class List';
+            const rows = names.map(name => mode === 'score'
+                ? `<tr><td>${escapePrintText(name)}</td><td class="marks"></td></tr>`
+                : `<tr><td>${escapePrintText(name)}</td></tr>`
+            ).join('');
+            const headers = mode === 'score'
+                ? '<th>Student Name</th><th style="width:180px">Marks</th>'
+                : '<th>Student Name</th>';
+            const popup = window.open('', '_blank');
+            if (!popup) { alert('Allow pop-ups for this site, then try printing again.'); return; }
+
+            popup.document.open();
+            popup.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${title} - ${escapePrintText(className)}</title>
+                <style>
+                    @page{size:A4 portrait;margin:16mm}
+                    body{font-family:Arial,sans-serif;color:#111;margin:0}
+                    h2{text-align:center;margin:0 0 5px;font-size:19px}
+                    .class-name{text-align:center;margin:0 0 18px;font-size:14px}
+                    table{width:100%;border-collapse:collapse;font-size:13px}
+                    th,td{border:1px solid #333;padding:8px 10px;text-align:left}
+                    th{background:#f1f5f9}
+                    .num{text-align:center;width:48px}
+                    .marks{height:28px}
+                    @media print{th{background:#f1f5f9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+                </style></head><body>
+                <h2>${title}</h2><p class="class-name">Class: ${escapePrintText(className)}</p>
+                <table><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table>
+                <script>window.onload=function(){window.focus();window.print();};<\/script>
+                </body></html>`);
+            popup.document.close();
+        }
+
+        function escapePrintText(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+            }[ch]));
+        }
+
         async function loadClassListDetails(className) {
             const container = document.getElementById("classListContainer");
             if (!className) { container.innerHTML = ""; return; }
@@ -8975,24 +9309,121 @@ body{
 
         async function loadAnalyticsForExam(exam) {
             const c = document.getElementById('analyticsContent');
-            if (!c) return;
-            if (!exam) { c.innerHTML = ''; return; }
-            c.innerHTML = '<p>Loading analytics...</p>';
+            const periodLabel = document.getElementById('analyticsPeriodLabel');
+            const gradeSelect = document.getElementById('analyticsGradeSelect');
+            const examSelect = document.getElementById('analyticsExamSelect');
+            if (!c || !currentSchoolId) return;
+            c.innerHTML = '<p>Loading current-term analytics...</p>';
             try {
-                const snap = await db.collection('marks')
-                    .where('schoolId', '==', currentSchoolId)
-                    .get();
-                const selected = String(exam).trim().toLowerCase();
-                const rows = snap.docs.map(doc => doc.data() || {}).filter(row => {
-                    const value = row.exam || row.examType || row.examName || row.assessment || row.testType || '';
-                    return String(value).trim().toLowerCase() === selected;
+                const [marksSnap, termsSnap, examsSnap, classesSnap] = await Promise.all([
+                    db.collection('marks').where('schoolId', '==', currentSchoolId).get(),
+                    db.collection('termsYears').where('schoolId', '==', currentSchoolId).get(),
+                    db.collection('examTypes').where('schoolId', '==', currentSchoolId).get(),
+                    db.collection('classes').where('schoolId', '==', currentSchoolId).get()
+                ]);
+                const termRank = t => ({'term 1':1,'term 2':2,'term 3':3}[String(t||'').trim().toLowerCase()] || 0);
+                const periods = termsSnap.docs.map(d => d.data() || {}).sort((a,b) =>
+                    Number(b.year||0)-Number(a.year||0) || termRank(b.term)-termRank(a.term));
+                const currentPeriod = periods[0] || null;
+                const previousPeriod = periods[1] || null;
+                const currentYear = currentPeriod ? String(currentPeriod.year||'') : '';
+                const currentTerm = currentPeriod ? String(currentPeriod.term||'') : '';
+                if (periodLabel) periodLabel.textContent = currentPeriod ? `${currentTerm} · ${currentYear} · Current term` : 'Current term performance';
+                const examMeta = examsSnap.docs.map(d => d.data() || {});
+                const examsForPeriod = examMeta.filter(x =>
+                    (!currentYear || String(x.year || (String(x.name||'').match(/(?:19|20)\d{2}/)||[])[0] || '') === currentYear) &&
+                    (!currentTerm || !x.term || String(x.term).toLowerCase() === currentTerm.toLowerCase())
+                );
+                const examNames = [...new Set(examsForPeriod.map(x => String(x.name||'').trim()).filter(Boolean))];
+                const selectedExam = String(exam || (examNames[0] || '')).trim();
+                if (examSelect && examNames.length) {
+                    const prior = examSelect.value;
+                    examSelect.innerHTML = examNames.map(n => `<option value="${esc(n)}" ${n===selectedExam?'selected':''}>${esc(n)}</option>`).join('');
+                    if (prior && examNames.includes(prior) && !exam) examSelect.value = prior;
+                } else if (examSelect && !examNames.length) {
+                    examSelect.innerHTML = '<option value="">No exam registered for current term</option>';
+                }
+                const classes = classesSnap.docs.map(d => {
+                    const x=d.data()||{}; return String(x.name||x.className||x.title||x.class||'').trim();
+                }).filter(Boolean).sort(compareClassNames);
+                const selectedGrade = gradeSelect ? gradeSelect.value : '';
+                if (gradeSelect) {
+                    gradeSelect.innerHTML = '<option value="">All Classes</option>' + classes.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+                    if (classes.includes(selectedGrade)) gradeSelect.value = selectedGrade;
+                }
+                if (!selectedExam) {
+                    c.innerHTML = '<p>No exam has been registered for the latest academic term yet.</p>';
+                    return;
+                }
+                const examKey = selectedExam.toLowerCase();
+                const rows = marksSnap.docs.map(d=>d.data()||{}).filter(m => {
+                    const mExam=String(m.exam||m.examType||m.examName||'').trim().toLowerCase();
+                    if (mExam !== examKey) return false;
+                    const mYear=String(m.year||m.academicYear||'').trim();
+                    const mTerm=String(m.term||'').trim();
+                    if (currentYear && mYear && mYear !== currentYear) return false;
+                    if (currentTerm && mTerm && mTerm.toLowerCase() !== currentTerm.toLowerCase()) return false;
+                    return !gradeSelect?.value || String(m.class||m.className||'').trim() === gradeSelect.value;
+                }).map(m=>({...m, score:Number(m.score)})).filter(m=>Number.isFinite(m.score));
+                if (!rows.length) {
+                    c.innerHTML = '<p>No marks have been submitted for this exam and class in the current term.</p>';
+                    return;
+                }
+                const studentMap = new Map(), subjectMap = new Map();
+                rows.forEach(m=>{
+                    const adm=String(m.admissionNo||'').trim();
+                    const studentName=String(m.studentName||m.name||adm||'Student');
+                    const subject=String(m.subject||m.subjectName||'').trim()||'Unspecified';
+                    if(adm){const entry=studentMap.get(adm)||{adm,name:studentName,total:0,count:0};entry.total+=m.score;entry.count++;studentMap.set(adm,entry);}
+                    const subj=subjectMap.get(subject)||{name:subject,total:0,count:0};
+                    subj.total+=m.score;subj.count++;subjectMap.set(subject,subj);
                 });
-                if (!rows.length) { c.innerHTML = '<p>No marks found for this exam.</p>'; return; }
-                const scores = rows.map(row => Number(row.score ?? row.marks ?? row.total ?? row.mark)).filter(Number.isFinite);
-                const average = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : '0';
-                c.innerHTML = `<div class="dashboard-card"><strong>Exam:</strong> ${esc(exam)}<br><strong>Records:</strong> ${rows.length}<br><strong>Average score:</strong> ${average}</div>`;
+                const students=[...studentMap.values()].map(x=>({...x,average:x.count?x.total/x.count:0}));
+                const subjects=[...subjectMap.values()].map(x=>({...x,average:x.count?x.total/x.count:0})).sort((a,b)=>b.average-a.average);
+                const overall=rows.reduce((a,x)=>a+x.score,0)/rows.length;
+                let previousSubjectAverages={};
+                if(previousPeriod){
+                    const prevYear=String(previousPeriod.year||''), prevTerm=String(previousPeriod.term||'');
+                    const prevExamNames=examMeta.filter(x=>
+                        (!prevYear || String(x.year || (String(x.name||'').match(/(?:19|20)\\d{2}/)||[])[0] || '')===prevYear) &&
+                        (!prevTerm || !x.term || String(x.term).toLowerCase()===prevTerm.toLowerCase())
+                    ).map(x=>String(x.name||'').trim().toLowerCase()).filter(Boolean);
+                    const prevRows=marksSnap.docs.map(d=>d.data()||{}).filter(m=>{
+                        const mExam=String(m.exam||m.examType||m.examName||'').trim().toLowerCase();
+                        const mYear=String(m.year||m.academicYear||'').trim();
+                        const mTerm=String(m.term||'').trim();
+                        return prevExamNames.includes(mExam) &&
+                            (!prevYear || !mYear || mYear===prevYear) &&
+                            (!prevTerm || !mTerm || mTerm.toLowerCase()===prevTerm.toLowerCase()) &&
+                            (!gradeSelect?.value || String(m.class||m.className||'').trim()===gradeSelect.value);
+                    });
+                    const prevMap={};
+                    prevRows.forEach(m=>{const sub=String(m.subject||m.subjectName||'').trim();const score=Number(m.score);if(!sub||!Number.isFinite(score))return;const a=prevMap[sub]||{total:0,count:0};a.total+=score;a.count++;prevMap[sub]=a;});
+                    Object.keys(prevMap).forEach(sub=>{previousSubjectAverages[sub]=prevMap[sub].total/prevMap[sub].count;});
+                }
+                const improvedSubjects=subjects.map(x=>({...x,previousAverage:previousSubjectAverages[x.name],improvement:previousSubjectAverages[x.name]===undefined?null:x.average-previousSubjectAverages[x.name]})).filter(x=>x.improvement!==null).sort((a,b)=>b.improvement-a.improvement);
+                const bestSubject=subjects[0], mostImprovedSubject=improvedSubjects[0];
+                const avgColor=v=>v>=75?'#16a34a':v>=50?'#2563eb':'#d97706';
+                const bars=subjects.map(x=>`<div style="display:grid;grid-template-columns:minmax(75px,1fr) 3fr 42px;gap:8px;align-items:center;margin:10px 0;font-size:12px;"><span>${esc(x.name)}</span><div style="height:12px;background:#e2e8f0;border-radius:20px;overflow:hidden;"><div style="height:100%;width:${Math.max(0,Math.min(100,x.average))}%;background:#2563eb;border-radius:20px;"></div></div><strong style="text-align:right;">${x.average.toFixed(1)}%</strong></div>`).join('');
+                const topStudents=[...students].sort((a,b)=>b.average-a.average).slice(0,3);
+                const topHtml=topStudents.map((x,i)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e2e8f0;"><span>${i+1}. ${esc(x.name)}</span><strong>${x.average.toFixed(1)}%</strong></div>`).join('')||'<p>No student results available.</p>';
+                const subjectCards=subjects.slice(0,4).map(x=>`<div style="padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;"><div style="font-size:12px;color:#64748b;">${esc(x.name)}</div><div style="font-size:22px;font-weight:750;color:${avgColor(x.average)};">${x.average.toFixed(1)}%</div><div style="font-size:11px;color:#64748b;">Subject average</div></div>`).join('');
+                c.innerHTML=`
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:14px;">
+                        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:15px;"><div style="font-size:12px;color:#64748b;">Student Count</div><div style="font-size:25px;font-weight:750;">${students.length.toLocaleString()}</div></div>
+                        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:15px;"><div style="font-size:12px;color:#64748b;">Average Score</div><div style="font-size:25px;font-weight:750;">${overall.toFixed(1)}%</div></div>
+                        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:15px;"><div style="font-size:12px;color:#64748b;">Subjects Recorded</div><div style="font-size:25px;font-weight:750;">${subjects.length}</div></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+                        <section style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;"><h4 style="margin:0 0 12px;">Subject Performance</h4>${bars}</section>
+                        <section style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;"><h4 style="margin:0 0 12px;">Best in Marks</h4>${topHtml}</section>
+                        <section style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;"><h4 style="margin:0 0 12px;">Best in Subject</h4>${bestSubject?`<div style="font-size:18px;font-weight:700;">${esc(bestSubject.name)}</div><div style="font-size:28px;font-weight:750;color:${avgColor(bestSubject.average)};">${bestSubject.average.toFixed(1)}%</div><div style="font-size:12px;color:#64748b;">Highest subject average</div>`:'<p>No subject data.</p>'}</section>
+                        <section style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;"><h4 style="margin:0 0 12px;">Most Improved in Subject</h4>${mostImprovedSubject?`<div style="font-size:18px;font-weight:700;">${esc(mostImprovedSubject.name)}</div><div style="font-size:28px;font-weight:750;color:${mostImprovedSubject.improvement>=0?'#16a34a':'#d97706'};">${mostImprovedSubject.improvement>=0?'+':''}${mostImprovedSubject.improvement.toFixed(1)}%</div><div style="font-size:12px;color:#64748b;">Compared with ${esc(String(previousPeriod.term||'previous term'))} ${esc(String(previousPeriod.year||''))}</div>`:'<p>Previous-term subject results are not available for comparison yet.</p>'}</section>
+                    </div>
+                    <section style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-top:14px;"><h4 style="margin:0 0 12px;">Student Details</h4><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;">${subjectCards}</div></section>`;
             } catch (e) {
-                c.innerHTML = '<p style="color:red;">Error loading analytics: ' + esc(e.message) + '</p>';
+                console.error('Analytics load failed:',e);
+                c.innerHTML = '<p style="color:#b91c1c;">Unable to load analytics: ' + esc(e.message) + '</p>';
             }
         }
 
@@ -9055,9 +9486,9 @@ body{
                                 .sort((a,b)=>String(a.d.name||'').localeCompare(String(b.d.name||'')));
                             if(!rows.length)return;
                             if(isSeniorSchool())html+=`<h4 style="margin:10px 0 6px;">${esc(path)}</h4>`;
-                            html+=`<table><thead><tr><th>Name</th><th>ADM</th><th>Class</th>${isSeniorSchool()?'<th>Pathway</th>':''}<th>Year</th><th>Action</th></tr></thead><tbody>`;
+                            html+=`<table><thead><tr><th>Name</th><th>ADM</th><th>Gender</th><th>Class</th>${isSeniorSchool()?'<th>Pathway</th>':''}<th>Year</th><th>Action</th></tr></thead><tbody>`;
                             rows.forEach(x=>{
-                                html+=`<tr><td>${esc(x.d.name||'')}</td><td>${esc(x.d.admissionNo||'')}</td><td>${esc(x.d.class||'')}</td>${isSeniorSchool()?`<td>${esc(x.d.pathway||'')}</td>`:''}<td>${esc(x.d.year||'')}</td><td><button class="btn-secondary" onclick="editStudentRecord('${x.id}')">Edit</button> <button class="btn-danger" onclick="deleteCollectionRecord('students','${x.id}')">Delete</button></td></tr>`;
+                                html+=`<tr><td>${esc(x.d.name||'')}</td><td>${esc(x.d.admissionNo||'')}</td><td>${esc(x.d.gender||'')}</td><td>${esc(x.d.class||'')}</td>${isSeniorSchool()?`<td>${esc(x.d.pathway||'')}</td>`:''}<td>${esc(x.d.year||'')}</td><td><button class="btn-secondary" onclick="editStudentRecord('${x.id}')">Edit</button> <button class="btn-danger" onclick="deleteCollectionRecord('students','${x.id}')">Delete</button></td></tr>`;
                             });
                             html+='</tbody></table>';
                         });
@@ -9076,9 +9507,9 @@ body{
                     html+=`<h3 style="margin-top:28px;padding-top:16px;border-top:2px solid #e2e8f0;">Graduates <span style="font-size:12px;font-weight:normal;color:#64748b;">(${graduates.length} students)</span></h3>`;
                     if(graduates.length){
                         html+='<p style="font-size:13px;color:#64748b;">Graduated students remain listed here during the three-month retention period.</p>';
-                        html+='<table><thead><tr><th>Name</th><th>ADM</th><th>Graduated From</th><th>Graduation Date</th><th>Scheduled Deletion</th><th>Action</th></tr></thead><tbody>';
+                        html+='<table><thead><tr><th>Name</th><th>ADM</th><th>Gender</th><th>Graduated From</th><th>Graduation Date</th><th>Scheduled Deletion</th><th>Action</th></tr></thead><tbody>';
                         graduates.forEach(x=>{
-                            html+=`<tr><td>${esc(x.d.name||'')}</td><td>${esc(x.d.admissionNo||'')}</td><td>${esc(x.d.graduatedFromClass||'')}</td><td>${esc(formatGraduateDate(x.d.graduatedAt))}</td><td>${esc(formatGraduateDate(x.d.graduateExpiresAt))}</td><td><button class="btn-secondary" onclick="editStudentRecord('${x.id}')">Edit</button> <button class="btn-danger" onclick="deleteCollectionRecord('students','${x.id}')">Delete</button></td></tr>`;
+                            html+=`<tr><td>${esc(x.d.name||'')}</td><td>${esc(x.d.admissionNo||'')}</td><td>${esc(x.d.gender||'')}</td><td>${esc(x.d.graduatedFromClass||'')}</td><td>${esc(formatGraduateDate(x.d.graduatedAt))}</td><td>${esc(formatGraduateDate(x.d.graduateExpiresAt))}</td><td><button class="btn-secondary" onclick="editStudentRecord('${x.id}')">Edit</button> <button class="btn-danger" onclick="deleteCollectionRecord('students','${x.id}')">Delete</button></td></tr>`;
                         });
                         html+='</tbody></table>';
                     } else {
@@ -9113,7 +9544,7 @@ body{
         async function editGenericRecord(type,id){const ref=db.collection(type).doc(id),snap=await ref.get();if(!snap.exists)return;const d=snap.data()||{};const label=d.title||d.fileName||d.name||d.className||'Record';const value=prompt('Edit record title/name:',label);if(value===null)return;const field=d.title!==undefined?'title':(d.fileName!==undefined?'fileName':(d.name!==undefined?'name':'title'));try{await ref.update({[field]:value.trim()});alert('Record updated successfully.');await loadRegisteredCollection(type);}catch(e){alert('Edit failed: '+e.message);}}
         async function editTeacherRecord(uid){const ref=db.collection('users').doc(uid);const snap=await ref.get();if(!snap.exists)return;const d=snap.data()||{};const name=prompt('Edit teacher name:',d.name||'');if(name===null)return;const email=prompt('Edit teacher email:',d.email||'');if(email===null)return;try{await ref.update({name:name.trim(),email:email.trim().toLowerCase()});alert('Teacher updated successfully.');await loadRegisteredCollection('teachers');populateAllDropdowns();}catch(e){alert('Error updating teacher: '+e.message);}}
         async function deleteTeacherRecord(uid){if(!confirm('Delete this teacher record?'))return;try{await db.collection('users').doc(uid).delete();alert('Teacher record deleted successfully.');await loadRegisteredCollection('teachers');populateAllDropdowns();}catch(e){alert('Error deleting teacher: '+e.message);}}
-        async function editStudentRecord(id){const ref=db.collection('students').doc(id),snap=await ref.get();if(!snap.exists)return;const d=snap.data()||{};const name=prompt('Edit student name:',d.name||'');if(name===null)return;const adm=prompt('Edit admission number:',d.admissionNo||'');if(adm===null)return;const updates={name:name.trim(),admissionNo:adm.trim()};if(isSeniorSchool()){const path=prompt('Edit pathway (STEM, Social Sciences, Arts and Sports Science):',d.pathway||'');if(path===null)return;if(!SENIOR_PATHWAYS.includes(path)){alert('Choose one of the listed pathways exactly.');return;}const ss=await db.collection('subjects').where('schoolId','==',currentSchoolId).get();updates.pathway=path;updates.subjects=selectedPathwaySubjects(path,ss.docs);}try{await ref.update(updates);alert('Student updated successfully.');await loadRegisteredCollection('students');}catch(e){alert('Error updating student: '+e.message);}}
+        async function editStudentRecord(id){const ref=db.collection('students').doc(id),snap=await ref.get();if(!snap.exists)return;const d=snap.data()||{};const name=prompt('Edit student name:',d.name||'');if(name===null)return;const adm=prompt('Edit admission number:',d.admissionNo||'');if(adm===null)return;const genderInput=prompt('Edit gender (Male, Female, or leave blank):',d.gender||'');if(genderInput===null)return;const normalizedGender=genderInput.trim().toLowerCase();if(normalizedGender&&!['male','female','m','f'].includes(normalizedGender)){alert('Enter Male, Female, or leave blank.');return;}const updates={name:name.trim(),admissionNo:adm.trim(),gender:normalizedGender?((normalizedGender==='m'||normalizedGender==='male')?'Male':'Female'):''};if(isSeniorSchool()){const path=prompt('Edit pathway (STEM, Social Sciences, Arts and Sports Science):',d.pathway||'');if(path===null)return;if(!SENIOR_PATHWAYS.includes(path)){alert('Choose one of the listed pathways exactly.');return;}const ss=await db.collection('subjects').where('schoolId','==',currentSchoolId).get();updates.pathway=path;updates.subjects=selectedPathwaySubjects(path,ss.docs);}try{await ref.update(updates);alert('Student updated successfully.');await loadRegisteredCollection('students');}catch(e){alert('Error updating student: '+e.message);}}
         async function editSubjectRecord(id){const ref=db.collection('subjects').doc(id),snap=await ref.get();if(!snap.exists)return;const d=snap.data()||{};const name=prompt('Edit subject name:',d.name||'');if(name===null)return;const updates={name:name.trim()};if(isSeniorSchool()){const path=prompt('Edit pathway (STEM, Social Sciences, Arts and Sports Science):',d.pathway||'');if(path===null)return;if(!SENIOR_PATHWAYS.includes(path)){alert('Choose one of the listed pathways exactly.');return;}updates.pathway=path;}try{await ref.update(updates);alert('Subject updated successfully.');await loadRegisteredCollection('subjects');}catch(e){alert('Error updating subject: '+e.message);}}
         async function editAllocationRecord(id){const ref=db.collection('allocations').doc(id),snap=await ref.get();if(!snap.exists)return;const d=snap.data()||{};const sub=prompt('Edit allocated subject:',d.subjectName||d.subject||'');if(sub===null)return;try{await ref.update({subjectName:sub.trim()});alert('Allocation updated successfully.');await loadRegisteredCollection('allocations');}catch(e){alert('Error updating allocation: '+e.message);}}
 
@@ -9159,7 +9590,9 @@ body{
                 }
                 return null;
             };
-            return { admissionX: findAnchor('admission'), nameX: findAnchor('name'), combined };
+            const genderCell = sorted.find(c => /^(gender|sex)$/.test(normalizePdfHeader(c.text))) ||
+                sorted.find(c => /^(gender|sex)$/.test(normalizePdfHeader(combined)) && /gender|sex/i.test(c.text));
+            return { admissionX: findAnchor('admission'), nameX: findAnchor('name'), genderX: genderCell ? genderCell.x : null, combined };
         }
 
         async function extractStudentsFromPdf(file) {
@@ -9190,6 +9623,7 @@ body{
                 let headerIndex = -1;
                 let admissionX = null;
                 let nameX = null;
+                let genderX = null;
                 for (let i = 0; i < rows.length; i++) {
                     const candidates = [rows[i]];
                     if (rows[i + 1]) candidates.push({ y: rows[i + 1].y, cells: [...rows[i].cells, ...rows[i + 1].cells] });
@@ -9199,6 +9633,7 @@ body{
                             headerIndex = i;
                             admissionX = found.admissionX;
                             nameX = found.nameX;
+                            genderX = found.genderX;
                             break;
                         }
                     }
@@ -9216,19 +9651,25 @@ body{
 
                     let admissionNo = '';
                     let name = '';
+                    let gender = '';
 
                     if (headerIndex >= 0) {
-                        // Assign each fragment to whichever recognised column heading is closest.
-                        const admissionParts = [];
-                        const nameParts = [];
+                        // Match each PDF cell to the nearest recognised column heading.
+                        const admissionParts = [], nameParts = [], genderParts = [];
                         for (const cell of cells) {
-                            const da = Math.abs(cell.x - admissionX);
-                            const dn = Math.abs(cell.x - nameX);
-                            (da <= dn ? admissionParts : nameParts).push(cell.text);
+                            const distances = [{key:'admission',x:admissionX},{key:'name',x:nameX}];
+                            if (genderX !== null) distances.push({key:'gender',x:genderX});
+                            distances.sort((a,b)=>Math.abs(cell.x-a.x)-Math.abs(cell.x-b.x));
+                            const target=distances[0].key;
+                            if(target==='admission') admissionParts.push(cell.text);
+                            else if(target==='gender') genderParts.push(cell.text);
+                            else nameParts.push(cell.text);
                         }
                         admissionNo = admissionParts.join(' ').trim();
                         name = nameParts.join(' ').trim();
+                        gender = genderParts.join(' ').trim();
                     }
+                    gender = /^(m|male)$/i.test(gender) ? 'Male' : (/^(f|female)$/i.test(gender) ? 'Female' : '');
 
                     // Fallback handles PDFs where a complete row is emitted as one text fragment,
                     // where columns are reordered, or where serial numbers are present/absent.
@@ -9245,7 +9686,7 @@ body{
                     name = String(name || '').replace(/\s+/g, ' ').replace(/^[,;:]+|[,;:]+$/g, '').trim();
                     if (!admissionNo || !/^[A-Za-z0-9][A-Za-z0-9\/-]*$/.test(admissionNo)) continue;
                     if (name.length < 2 || /^\d+$/.test(name) || /^(admission|student|serial)( number| no)?$/i.test(name)) continue;
-                    records.push({ admissionNo, name });
+                    records.push({ admissionNo, name, gender });
                 }
             }
 
@@ -9288,7 +9729,7 @@ body{
                 for(const row of rows){
                     if(existing.has(row.admissionNo.toLowerCase())){skipped++;continue;}
                     const ref=db.collection('students').doc();
-                    const record={schoolId:currentSchoolId,admissionNo:row.admissionNo,name:row.name,class:className,year:String(year),term:'Term 1',createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+                    const record={schoolId:currentSchoolId,admissionNo:row.admissionNo,name:row.name,gender:row.gender||'',class:className,year:String(year),term:'Term 1',createdAt:firebase.firestore.FieldValue.serverTimestamp()};
                     if(isSeniorSchool()){record.pathway=pathway;record.subjects=subjects;}
                     batch.set(ref,record);batchCount++;added++;
                     if(batchCount===450){await batch.commit();batch=db.batch();batchCount=0;}
