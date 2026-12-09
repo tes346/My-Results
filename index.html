@@ -5313,15 +5313,29 @@ body{
             try {
                 const data = await communicationApi('/api/backups/recovery/preview', { method:'POST', body:JSON.stringify({ backupId, schoolId }) });
                 const rows = Object.entries(data.byCollection || {});
-                const list = rows.length ? `<ul>${rows.map(([name,count]) => `<li><strong>${platformSafe(name)}:</strong> ${Number(count).toLocaleString()}</li>`).join('')}</ul>` : '<p>No directly attributed records were found.</p>';
+                const list = rows.length ? `<ul>${rows.map(([name,count]) => `<li><strong>${platformSafe(name)}:</strong> ${Number(count).toLocaleString()}</li>`).join('')}</ul>` : '<p>No school-owned records were mapped.</p>';
+                const unknownRows = Object.entries(data.unclassifiedByCollection || {});
+                const unknownList = unknownRows.length ? `<ul>${unknownRows.map(([name,count]) => `<li><strong>${platformSafe(name)}:</strong> ${Number(count).toLocaleString()}</li>`).join('')}</ul>` : '<p>None.</p>';
+                const methods = Object.entries(data.ownershipMethods || {}).map(([name,count]) => `<li>${platformSafe(name)}: ${Number(count).toLocaleString()}</li>`).join('');
+                const samples = (data.unclassifiedExamples || []).map(x => `<li><code>${platformSafe(x.path)}</code></li>`).join('');
+                const comparison = data.comparison || {};
+                const comparisonRows = Object.entries(data.comparisonByCollection || {}).map(([name,counts]) => `<tr><td>${platformSafe(name)}</td><td>${Number(counts.missing||0).toLocaleString()}</td><td>${Number(counts.conflicting||0).toLocaleString()}</td><td>${Number(counts.unchanged||0).toLocaleString()}</td></tr>`).join('');
+                const comparisonTable = comparisonRows ? `<div style="overflow-x:auto;"><table><thead><tr><th>Collection</th><th>Missing</th><th>Conflicting</th><th>Unchanged</th></tr></thead><tbody>${comparisonRows}</tbody></table></div>` : '<p>No safely attributed records were available for comparison.</p>';
+                const compareErrors = Number(comparison.errors || 0);
                 box.innerHTML = `<div style="background:#fff;padding:12px;border:1px solid #cbd5e1;border-radius:8px;">
                     <p><strong>School:</strong> ${platformSafe(data.school?.name)} (${platformSafe(data.school?.id)})</p>
                     <p><strong>Backup:</strong> ${platformSafe(data.backup?.name)}</p>
-                    <p><strong>Directly matched records:</strong> ${Number(data.matchedRecords || 0).toLocaleString()}</p>
-                    <p><strong>Unclassified records in whole backup:</strong> ${Number(data.unclassifiedRecords || 0).toLocaleString()}</p>
-                    ${list}
+                    <p><strong>School-owned records mapped:</strong> ${Number(data.matchedRecords || 0).toLocaleString()}</p>
+                    <p><strong>Records belonging to other schools (excluded):</strong> ${Number(data.otherSchoolRecords || 0).toLocaleString()}</p>
+                    <h4>Mapped records by collection</h4>${list}
+                    <h4>Ownership methods</h4><ul>${methods || '<li>No ownership methods matched.</li>'}</ul>
+                    <h4>Unclassified records across the backup: ${Number(data.unclassifiedRecords || 0).toLocaleString()}</h4>${unknownList}
+                    ${samples ? `<details><summary>Show sample unclassified paths</summary><ul>${samples}</ul></details>` : ''}
+                    <h4>Read-only comparison with current Firebase</h4>
+                    <p><strong>Missing:</strong> ${Number(comparison.missing||0).toLocaleString()} &nbsp; <strong>Conflicting:</strong> ${Number(comparison.conflicting||0).toLocaleString()} &nbsp; <strong>Unchanged:</strong> ${Number(comparison.unchanged||0).toLocaleString()} &nbsp; <strong>Comparison errors:</strong> ${compareErrors.toLocaleString()}</p>
+                    ${comparisonTable}
                     <p style="color:#92400e;background:#fffbeb;padding:10px;border-radius:8px;">${platformSafe(data.warning)}</p>
-                    <strong>Restore is not enabled in this stage.</strong>
+                    <strong>Restore is not enabled. No Firebase data was changed.</strong>
                 </div>`;
             } catch (error) { if (box) box.innerHTML = `<p style="color:#b91c1c;">Preview failed: ${platformSafe(error.message)}</p>`; }
         }
