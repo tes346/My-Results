@@ -2959,10 +2959,12 @@ body{
                                 <p style="font-size:13px;color:#64748b;">Choose a backup and the affected school to inspect records. This stage is read-only; it will not restore or overwrite anything.</p>
                                 <label for="saRecoveryBackup">Backup file</label>
                                 <select id="saRecoveryBackup" style="display:block;width:100%;padding:10px;margin:6px 0 12px;"><option value="">Load backup history first</option></select>
-                                <label for="saRecoverySchool">Affected school</label>
+                                <label for="saRecoverySchool">Affected existing school</label>
                                 <select id="saRecoverySchool" style="display:block;width:100%;padding:10px;margin:6px 0 12px;"><option value="">Load schools first</option></select>
+                                <label for="saRecoveryDeletedSchoolId">Deleted school ID (only if the school was deleted)</label>
+                                <input id="saRecoveryDeletedSchoolId" type="text" autocomplete="off" placeholder="Enter the original school ID" style="display:block;width:100%;;padding:10px;margin:6px 0 12px;">
                                 <button type="button" class="btn-secondary" onclick="loadMyRezultzRecoveryOptions()">Load Backups and Schools</button>
-                                <button type="button" class="btn-primary" onclick="previewMyRezultzSchoolRecovery()">Preview Selected School</button>
+                                <button type="button" class="btn-primary" onclick="previewMyRezultzSchoolRecovery()">Preview School Recovery</button>
                                 <div id="saRecoveryPreview" role="status" style="margin-top:12px;">No recovery preview has been run.</div>
                             </div>
                             <div id="saBackupHistory" class="table-responsive" style="margin-top:14px;">Backup history has not been loaded.</div>
@@ -5306,7 +5308,8 @@ body{
         }
         async function previewMyRezultzSchoolRecovery() {
             const backupId = document.getElementById('saRecoveryBackup')?.value || '';
-            const schoolId = document.getElementById('saRecoverySchool')?.value || '';
+            const deletedId = document.getElementById('saRecoveryDeletedSchoolId')?.value.trim() || '';
+            const schoolId = deletedId || document.getElementById('saRecoverySchool')?.value || '';
             const box = document.getElementById('saRecoveryPreview');
             if (!backupId || !schoolId) { if (box) box.textContent = 'Select both a backup file and a school first.'; return; }
             if (box) box.textContent = 'Inspecting backup. No Firebase records will be changed...';
@@ -5339,9 +5342,34 @@ body{
                     <p><strong>Missing:</strong> ${Number(comparison.missing||0).toLocaleString()} &nbsp; <strong>Conflicting:</strong> ${Number(comparison.conflicting||0).toLocaleString()} &nbsp; <strong>Unchanged:</strong> ${Number(comparison.unchanged||0).toLocaleString()} &nbsp; <strong>Comparison errors:</strong> ${compareErrors.toLocaleString()}</p>
                     ${comparisonTable}
                     <p style="color:#92400e;background:#fffbeb;padding:10px;border-radius:8px;">${platformSafe(data.warning)}</p>
-                    <strong>Restore is not enabled. No Firebase data was changed.</strong>
+                    <p><strong>Recovery scope:</strong> school data only. Platform settings, Super Admin accounts, subscriptions, payment records and audit logs are excluded.</p>
+                    <div style="margin-top:12px;padding:12px;border:1px solid #f59e0b;border-radius:8px;background:#fffbeb;">
+                      <strong>Restore missing school records</strong>
+                      <p style="font-size:12px;">This creates missing records only. Existing records are skipped and never overwritten. For a deleted school, the original schools/{schoolId} document must exist in the selected backup.</p>
+                      <label for="saRecoveryConfirmation">Type exactly: RESTORE SCHOOL ${platformSafe(data.school?.id)}</label>
+                      <input id="saRecoveryConfirmation" type="text" autocomplete="off" placeholder="RESTORE SCHOOL ${platformSafe(data.school?.id)}" style="display:block;width:100%;padding:10px;margin:6px 0 10px;">
+                      <button type="button" class="btn-primary" onclick="restoreMyRezultzSchoolRecovery()">Restore Missing School Records</button>
+                      <div id="saRecoveryRestoreFeedback" role="status" style="margin-top:8px;"></div>
+                    </div>
                 </div>`;
             } catch (error) { if (box) box.innerHTML = `<p style="color:#b91c1c;">Preview failed: ${platformSafe(error.message)}</p>`; }
+        }
+
+        async function restoreMyRezultzSchoolRecovery() {
+            const backupId = document.getElementById('saRecoveryBackup')?.value || '';
+            const deletedId = document.getElementById('saRecoveryDeletedSchoolId')?.value.trim() || '';
+            const schoolId = deletedId || document.getElementById('saRecoverySchool')?.value || '';
+            const confirmation = document.getElementById('saRecoveryConfirmation')?.value || '';
+            const feedback = document.getElementById('saRecoveryRestoreFeedback');
+            if (!backupId || !schoolId) { if (feedback) feedback.textContent = 'Choose a backup and school first.'; return; }
+            if (confirmation !== `RESTORE SCHOOL ${schoolId}`) { if (feedback) feedback.textContent = `Type exactly: RESTORE SCHOOL ${schoolId}`; return; }
+            if (!confirm(`You are about to restore missing records for school ${schoolId}. Existing records will not be overwritten. Platform and payment records are excluded. Continue?`)) return;
+            if (feedback) feedback.textContent = 'Restoring missing school records. Keep this page open...';
+            try {
+                const result = await communicationApi('/api/backups/recovery/restore', { method:'POST', body:JSON.stringify({ backupId, schoolId, confirmation }) });
+                if (feedback) feedback.innerHTML = `<strong>${platformSafe(result.message)}</strong><ul><li>Restored: ${Number(result.restoredRecords||0).toLocaleString()}</li><li>Skipped existing: ${Number(result.skippedExistingRecords||0).toLocaleString()}</li><li>Other, unclassified and platform records excluded: ${Number(result.excludedRecords||0).toLocaleString()}</li><li>Deleted school recreated: ${result.deletedSchoolRecreated ? 'Yes' : 'No'}</li></ul>`;
+                await loadMyRezultzRecoveryOptions();
+            } catch (error) { if (feedback) feedback.textContent = `Recovery failed: ${error.message}`; }
         }
 
         function platformSafe(value) { return communicationSafeText(value == null ? '' : value); }
