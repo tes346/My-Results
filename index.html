@@ -5318,6 +5318,7 @@ body{
                 const unknownList = unknownRows.length ? `<ul>${unknownRows.map(([name,count]) => `<li><strong>${platformSafe(name)}:</strong> ${Number(count).toLocaleString()}</li>`).join('')}</ul>` : '<p>None.</p>';
                 const methods = Object.entries(data.ownershipMethods || {}).map(([name,count]) => `<li>${platformSafe(name)}: ${Number(count).toLocaleString()}</li>`).join('');
                 const samples = (data.unclassifiedExamples || []).map(x => `<li><code>${platformSafe(x.path)}</code></li>`).join('');
+                const deletedSchools = (data.deletedSchoolCandidates || []).map(s => `<li><strong>${platformSafe(s.name)}</strong> <code>${platformSafe(s.id)}</code> — ${Number(s.mappedRecords||0).toLocaleString()} traceably mapped backup record(s)${Object.keys(s.byCollection||{}).length ? `<ul>${Object.entries(s.byCollection).map(([n,c])=>`<li>${platformSafe(n)}: ${Number(c).toLocaleString()}</li>`).join('')}</ul>` : ''}</li>`).join('');
                 const comparison = data.comparison || {};
                 const comparisonRows = Object.entries(data.comparisonByCollection || {}).map(([name,counts]) => `<tr><td>${platformSafe(name)}</td><td>${Number(counts.missing||0).toLocaleString()}</td><td>${Number(counts.conflicting||0).toLocaleString()}</td><td>${Number(counts.unchanged||0).toLocaleString()}</td></tr>`).join('');
                 const comparisonTable = comparisonRows ? `<div style="overflow-x:auto;"><table><thead><tr><th>Collection</th><th>Missing</th><th>Conflicting</th><th>Unchanged</th></tr></thead><tbody>${comparisonRows}</tbody></table></div>` : '<p>No safely attributed records were available for comparison.</p>';
@@ -5331,6 +5332,9 @@ body{
                     <h4>Ownership methods</h4><ul>${methods || '<li>No ownership methods matched.</li>'}</ul>
                     <h4>Unclassified records across the backup: ${Number(data.unclassifiedRecords || 0).toLocaleString()}</h4>${unknownList}
                     ${samples ? `<details><summary>Show sample unclassified paths</summary><ul>${samples}</ul></details>` : ''}
+                    <h4>Deleted schools identified in this backup</h4>
+                    ${deletedSchools ? `<ul>${deletedSchools}</ul>` : '<p>No deleted school documents were confidently identified in this backup.</p>'}
+                    <p style="font-size:12px;color:#64748b;">Candidate counts include only records linked by an explicit school ID or a traceable parent document. Unclassified records are not assigned to a deleted school.</p>
                     <h4>Read-only comparison with current Firebase</h4>
                     <p><strong>Missing:</strong> ${Number(comparison.missing||0).toLocaleString()} &nbsp; <strong>Conflicting:</strong> ${Number(comparison.conflicting||0).toLocaleString()} &nbsp; <strong>Unchanged:</strong> ${Number(comparison.unchanged||0).toLocaleString()} &nbsp; <strong>Comparison errors:</strong> ${compareErrors.toLocaleString()}</p>
                     ${comparisonTable}
