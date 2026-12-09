@@ -2847,9 +2847,9 @@ body{
                 <div class="admin-card" onclick="openSuperAdminSection('saTabCommunication')"><div class="icon">💬</div><div class="title">Communication / Messaging</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabPlatformStats')"><div class="icon">📊</div><div class="title">Super Admin Centre</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabInterventions')"><div class="icon">🛠️</div><div class="title">School Intervention Centre</div></div>
+                <div class="admin-card" onclick="openSuperAdminSection('saTabBackups')"><div class="icon">☁️</div><div class="title">Automatic Backups</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabSecurityAudit')"><div class="icon">🛡️</div><div class="title">Security & Audit Centre</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabMaintenance')"><div class="icon">🚧</div><div class="title">Maintenance Mode</div></div>
-                <div class="admin-card" onclick="openSuperAdminSection('saTabBackups')"><div class="icon">☁️</div><div class="title">Automatic Backup</div></div>
                 <div class="admin-card sidebar-logout-card" onclick="logout()"><div class="icon">🚪</div><div class="title">Logout</div></div>
             </div>
 
@@ -2873,9 +2873,9 @@ body{
                 <div class="picture-action" onclick="openSuperAdminSection('saTabCommunication')"><div class="picture-action-icon">💬</div><div class="picture-action-title">Communication / Messaging <span id="saMessagesBadge" class="notification-badge" style="display:none;">0</span></div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabPlatformStats')"><div class="picture-action-icon">📊</div><div class="picture-action-title">Super Admin Centre</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabInterventions')"><div class="picture-action-icon">🛠️</div><div class="picture-action-title">School Intervention Centre</div></div>
+                <div class="picture-action" onclick="openSuperAdminSection('saTabBackups')"><div class="picture-action-icon">☁️</div><div class="picture-action-title">Automatic Backups</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabSecurityAudit')"><div class="picture-action-icon">🛡️</div><div class="picture-action-title">Security & Audit Centre</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabMaintenance')"><div class="picture-action-icon">🚧</div><div class="picture-action-title">Maintenance Mode</div></div>
-                <div class="picture-action" onclick="openSuperAdminSection('saTabBackups')"><div class="picture-action-icon">☁️</div><div class="picture-action-title">Automatic Backup</div></div>
             </div>
 
             <div id="superAdminSectionsContainer" style="display: none;">
@@ -2940,6 +2940,24 @@ body{
                         <div id="saInterventionCasesContainer" class="table-responsive">Loading intervention cases...</div>
                     </div>
 
+                    <div id="saTabBackups" class="tab-pane">
+                        <h3>MyRezultz Automatic Backups</h3>
+                        <p style="color:#64748b;margin:8px 0 16px;">Connect the dedicated backup Gmail account, then create and review database backups in the selected Google Drive folder.</p>
+                        <div style="padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;margin-bottom:14px;">
+                            <strong>Google Drive connection:</strong>
+                            <p id="saBackupConnectionStatus" style="margin:8px 0;color:#64748b;">Checking connection...</p>
+                            <button type="button" class="btn-primary" onclick="connectMyRezultzGoogleDrive()">Connect Google Account</button>
+                            <button type="button" class="btn-secondary" onclick="loadMyRezultzBackupStatus()">Refresh Status</button>
+                        </div>
+                        <div style="padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;">
+                            <p style="font-size:13px;color:#64748b;">A manual backup includes Firestore records, Firebase Authentication account metadata, and Cloudinary asset references. It does not copy Cloudinary media files or export account passwords.</p>
+                            <button type="button" class="btn-primary" onclick="createMyRezultzBackup()">Create Backup Now</button>
+                            <button type="button" class="btn-secondary" onclick="loadMyRezultzBackupHistory()">Refresh Backup History</button>
+                            <div id="saBackupFeedback" role="status" style="margin-top:12px;"></div>
+                            <div id="saBackupHistory" class="table-responsive" style="margin-top:14px;">Backup history has not been loaded.</div>
+                        </div>
+                    </div>
+
                     <div id="saTabSecurityAudit" class="tab-pane">
                         <h3>Security and Audit Centre</h3>
                         <p style="color:#64748b;margin:8px 0 16px;">Monitor Headteacher login attempts and actions performed in each school. Every record shows whether the attempt succeeded or failed.</p>
@@ -2959,17 +2977,6 @@ body{
                         <div class="auth-form-group"><label for="saMaintenanceEnd">Scheduled end (optional)</label><input type="datetime-local" id="saMaintenanceEnd"></div>
                         <button type="button" class="btn-primary" onclick="saveMaintenanceSettings()">Save Maintenance Settings</button>
                         <p id="saMaintenanceFeedback" class="msg" style="display:block;text-align:left;" aria-live="polite"></p>
-                    </div>
-
-                    <div id="saTabBackups" class="tab-pane">
-                        <h3>Google Drive Backup</h3>
-                        <p style="color:#64748b;margin:8px 0 14px;line-height:1.5;">Create a protected snapshot of MyRezultz Firestore records and view backup files saved in your Google Drive folder. Only the authorized Super Admin can access these controls.</p>
-                        <div style="padding:12px;border:1px solid #f59e0b;border-radius:10px;background:#fffbeb;color:#92400e;font-size:12px;line-height:1.5;margin-bottom:14px;">Important: this first backup version saves database records and a list of Cloudinary media references. It does not copy the actual images/videos stored in Cloudinary, and restore/scheduled backups are not enabled yet.</div>
-                        <button type="button" id="saCreateBackupBtn" class="btn-success" onclick="createMyRezultzBackup()">Create Backup Now</button>
-                        <button type="button" class="btn-secondary" style="margin-left:6px;" onclick="loadMyRezultzBackups()">Refresh History</button>
-                        <p id="saBackupFeedback" class="msg" style="display:block;text-align:left;" aria-live="polite"></p>
-                        <h4 style="margin:20px 0 8px;">Backup History</h4>
-                        <div id="saBackupHistory" class="table-responsive">Open this section to load backup history.</div>
                     </div>
 
                     <div id="saTabPaymentControl" class="tab-pane">
@@ -5018,6 +5025,7 @@ body{
 
             if (!view || !sections || !target) return;
             myRezultzPushSectionState("superAdminView", tabId);
+            if (tabId === 'saTabBackups') { setTimeout(() => { loadMyRezultzBackupStatus(); }, 0); }
 
             /* Remember the original location once. */
             if (!sections.__portalPlaceholder) {
@@ -5076,7 +5084,6 @@ body{
             if (tabId === 'saTabInterventions') loadInterventionCases(true);
             if (tabId === 'saTabSecurityAudit') loadSecurityAuditCentre();
             if (tabId === 'saTabMaintenance') loadMaintenanceSettings();
-            if (tabId === 'saTabBackups') loadMyRezultzBackups();
             if (tabId === 'saTabPaymentControl') { loadGlobalPaymentStatus(); loadAuditPaymentFee(); loadSupportActivationSchoolOptions(); }
             if (tabId === 'saTabManuals') loadManuals('superAdminManualsContainer');
             if (tabId === 'saTabAnnouncements') loadAnnouncements('superAdminAnnouncementsContainer', true);
@@ -5231,6 +5238,44 @@ body{
             const data = await response.json().catch(() => ({}));
             if (!response.ok || !data.success) throw new Error(data.message || `Messaging request failed (HTTP ${response.status}).`);
             return data;
+        }
+
+        async function loadMyRezultzBackupStatus() {
+            const box = document.getElementById('saBackupConnectionStatus');
+            if (box) box.textContent = 'Checking Google Drive connection...';
+            try {
+                const data = await communicationApi('/api/backups/google/status');
+                if (box) box.textContent = data.connected ? `Connected${data.connectedAt ? ' since ' + new Date(data.connectedAt).toLocaleString() : ''}.` : 'Not connected. Use Connect Google Account.';
+            } catch (error) { if (box) box.textContent = error.message; }
+        }
+        async function connectMyRezultzGoogleDrive() {
+            const box = document.getElementById('saBackupFeedback');
+            if (box) box.textContent = 'Preparing secure Google authorization...';
+            try {
+                const data = await communicationApi('/api/backups/google/auth-url');
+                if (!data.authUrl) throw new Error('Google authorization link was not returned.');
+                window.open(data.authUrl, '_blank', 'noopener');
+                if (box) box.textContent = 'Google authorization opened in a new tab. Sign in with the dedicated backup Gmail account and approve access.';
+            } catch (error) { if (box) box.textContent = error.message; }
+        }
+        async function createMyRezultzBackup() {
+            const box = document.getElementById('saBackupFeedback');
+            if (box) box.textContent = 'Creating backup. Please keep this page open...';
+            try {
+                const data = await communicationApi('/api/backups/create', { method: 'POST', body: '{}' });
+                if (box) box.textContent = `${data.message} ${data.backup?.documentCount || 0} Firestore documents included.`;
+                await loadMyRezultzBackupHistory();
+            } catch (error) { if (box) box.textContent = `Backup failed: ${error.message}`; }
+        }
+        async function loadMyRezultzBackupHistory() {
+            const box = document.getElementById('saBackupHistory');
+            if (box) box.textContent = 'Loading backup history...';
+            try {
+                const data = await communicationApi('/api/backups/list');
+                const rows = data.backups || [];
+                if (!box) return;
+                box.innerHTML = rows.length ? `<table><thead><tr><th>Backup file</th><th>Created</th><th>Size</th><th>Open</th></tr></thead><tbody>${rows.map(item => `<tr><td>${platformSafe(item.name)}</td><td>${platformDate(item.createdTime)}</td><td>${(Number(item.size || 0) / 1048576).toFixed(2)} MB</td><td>${item.webViewLink ? `<a href="${platformSafe(item.webViewLink)}" target="_blank" rel="noopener">Open Drive</a>` : '—'}</td></tr>`).join('')}</tbody></table>` : 'No backups have been created yet.';
+            } catch (error) { if (box) box.textContent = error.message; }
         }
 
         function platformSafe(value) { return communicationSafeText(value == null ? '' : value); }
@@ -5398,57 +5443,6 @@ body{
                 if (feedback) feedback.textContent = data.message || 'Maintenance settings saved.';
                 await loadMaintenanceSettings();
             } catch (e) { if (feedback) feedback.textContent = 'Could not save: ' + e.message; }
-        }
-
-        async function backupApi(path, options = {}) {
-            if (!auth.currentUser) throw new Error('Please sign in again.');
-            const token = await auth.currentUser.getIdToken(true);
-            const response = await fetch(PAYMENT_SERVER_URL.replace(/\/$/, '') + path, {
-                ...options,
-                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token, ...(options.headers || {}) }
-            });
-            const data = await response.json().catch(() => ({}));
-            if (!response.ok || !data.success) throw new Error(data.message || `Backup request failed (HTTP ${response.status}).`);
-            return data;
-        }
-
-        async function loadMyRezultzBackups() {
-            const box = document.getElementById('saBackupHistory');
-            const feedback = document.getElementById('saBackupFeedback');
-            if (box) box.textContent = 'Loading backup history...';
-            try {
-                const data = await backupApi('/api/backups/list');
-                const backups = data.backups || [];
-                if (!box) return;
-                if (!backups.length) { box.innerHTML = '<p style="padding:12px;">No backups found in the configured Google Drive folder.</p>'; return; }
-                box.innerHTML = '<table><thead><tr><th>Backup file</th><th>Date created</th><th>Size</th></tr></thead><tbody>' + backups.map(file => {
-                    const date = file.createdTime ? new Date(file.createdTime).toLocaleString() : 'Unknown';
-                    const size = file.size ? (file.size / 1024 / 1024).toFixed(2) + ' MB' : '—';
-                    const safeName = String(file.name || 'Backup').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-                    return `<tr><td>${safeName}</td><td>${date}</td><td>${size}</td></tr>`;
-                }).join('') + '</tbody></table>';
-                if (feedback && !feedback.textContent) feedback.textContent = '';
-            } catch (error) {
-                if (box) box.textContent = 'Could not load backup history: ' + error.message;
-            }
-        }
-
-        async function createMyRezultzBackup() {
-            const button = document.getElementById('saCreateBackupBtn');
-            const feedback = document.getElementById('saBackupFeedback');
-            if (!confirm('Create a new MyRezultz database backup in Google Drive now? This does not change school records or payment settings.')) return;
-            if (button) { button.disabled = true; button.textContent = 'Creating backup...'; }
-            if (feedback) { feedback.className = 'msg'; feedback.style.display = 'block'; feedback.textContent = 'Collecting Firestore records and uploading the backup. Please keep this page open.'; }
-            try {
-                const data = await backupApi('/api/backups/create', { method: 'POST', body: '{}' });
-                const b = data.backup || {};
-                if (feedback) { feedback.className = 'msg msg-success'; feedback.textContent = `Success: ${data.message} ${b.documentCount || 0} database records saved. Cloudinary references: ${b.cloudinaryAssetReferences || 0}.`; }
-                await loadMyRezultzBackups();
-            } catch (error) {
-                if (feedback) { feedback.className = 'msg msg-error'; feedback.textContent = 'Backup failed: ' + error.message; }
-            } finally {
-                if (button) { button.disabled = false; button.textContent = 'Create Backup Now'; }
-            }
         }
 
         async function recordFailedLogin(email, reason, role) {
