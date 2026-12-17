@@ -2989,11 +2989,11 @@ body{
 
                     <div id="saTabSecurityAudit" class="tab-pane">
                         <h3>Security and Audit Centre</h3>
-                        <p style="color:#64748b;margin:8px 0 16px;">Monitor Headteacher login attempts and actions performed in each school. Every record shows whether the attempt succeeded or failed.</p>
+                        <p style="color:#64748b;margin:8px 0 16px;">Monitor Headteacher and Teacher login attempts and actions performed in each school. Each action shows whether it succeeded or failed. Every record shows whether the attempt succeeded or failed.</p>
                         <button type="button" class="btn-primary" onclick="loadSecurityAuditCentre()">Refresh Security Records</button>
-                        <h4 style="margin:20px 0 8px;">Headteacher Actions</h4>
+                        <h4 style="margin:20px 0 8px;">School Staff Actions</h4>
                         <div id="saSecurityAuditLogs" class="table-responsive">Loading Headteacher actions...</div>
-                        <h4 style="margin:20px 0 8px;">Headteacher Login Activities</h4>
+                        <h4 style="margin:20px 0 8px;">School Staff Login Activities</h4>
                         <div id="saLoginAttempts" class="table-responsive">Loading Headteacher login attempts...</div>
                     </div>
 
@@ -5239,6 +5239,17 @@ body{
         }
         // Record actual Firestore write outcomes for Headteacher actions (many portal forms write directly to Firestore).
         let __headteacherAuditPatchInstalled = false;
+        async function recordHeadteacherAuditAction(operation, collection, documentId, outcome='success', reason='') {
+            try {
+                if (!auth.currentUser) return;
+                const token = await auth.currentUser.getIdToken();
+                const response = await fetch(PAYMENT_SERVER_URL.replace(/\/$/, '') + '/api/security/client-activity', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ operation, collection, documentId, outcome, reason })
+                });
+                if (!response.ok) throw new Error('Audit server returned HTTP ' + response.status);
+            } catch (e) { console.warn('School action audit failed:', e.message); }
+        }
         function installHeadteacherFirestoreAudit() {
             if (__headteacherAuditPatchInstalled || !db || !firebase.firestore) return;
             __headteacherAuditPatchInstalled = true;
@@ -5531,8 +5542,8 @@ body{
         async function loadSecurityAuditCentre() {
             const auditBox = document.getElementById('saSecurityAuditLogs');
             const loginBox = document.getElementById('saLoginAttempts');
-            if (auditBox) auditBox.innerHTML = 'Loading Headteacher actions...';
-            if (loginBox) loginBox.innerHTML = 'Loading Headteacher login attempts...';
+            if (auditBox) auditBox.innerHTML = 'Loading school staff actions...';
+            if (loginBox) loginBox.innerHTML = 'Loading school staff login attempts...';
             const outcomeBadge = value => {
                 const ok = String(value || '').toLowerCase() === 'success';
                 return `<span style="display:inline-block;padding:4px 9px;border-radius:12px;font-size:12px;font-weight:700;background:${ok ? '#dcfce7' : '#fee2e2'};color:${ok ? '#166534' : '#991b1b'};">${ok ? 'SUCCESS' : 'FAILED'}</span>`;
@@ -5542,8 +5553,14 @@ body{
                     superAdminSchoolApi('/api/security/headteacher-activities'),
                     superAdminSchoolApi('/api/security/login-attempts')
                 ]);
-                if (auditBox) auditBox.innerHTML = audit.activities?.length ? `<table><thead><tr><th>Time</th><th>Headteacher</th><th>School</th><th>Action</th><th>Result</th><th>HTTP</th></tr></thead><tbody>${audit.activities.map(x => `<tr><td>${platformDate(x.createdAt)}</td><td>${platformSafe(x.actorName || x.actorEmail || x.actorUid || '—')}<br><small>${platformSafe(x.actorEmail || '')}</small></td><td>${platformSafe(x.schoolName || x.schoolId || '—')}</td><td>${platformSafe(x.action || x.endpoint || '—')}</td><td>${outcomeBadge(x.outcome)}</td><td>${platformSafe(x.statusCode || '—')}</td></tr>`).join('')}</tbody></table>` : '<p>No Headteacher actions recorded yet.</p>';
-                if (loginBox) loginBox.innerHTML = attempts.attempts?.length ? `<table><thead><tr><th>Time</th><th>Email</th><th>School</th><th>Result</th><th>Reason</th><th>IP</th></tr></thead><tbody>${attempts.attempts.map(x => `<tr><td>${platformDate(x.createdAt)}</td><td>${platformSafe(x.email || '—')}</td><td>${platformSafe(x.schoolName || x.schoolId || '—')}</td><td>${outcomeBadge(x.outcome)}</td><td>${platformSafe(x.reason || '—')}</td><td>${platformSafe(x.ip || '—')}</td></tr>`).join('')}</tbody></table>` : '<p>No Headteacher login attempts recorded yet.</p>';
+                const groupBySchool = rows => {
+                    const groups = new Map();
+                    (rows || []).forEach(x => { const key = String(x.schoolName || x.schoolId || 'School not identified'); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(x); });
+                    return [...groups.entries()].sort((a,b) => a[0].localeCompare(b[0]));
+                };
+                const renderGroups = (rows, kind) => groupBySchool(rows).map(([school, items]) => `<section style="margin:12px 0 18px;border:1px solid #dbe3ef;border-radius:10px;padding:10px;"><h4 style="margin:4px 0 10px;">${platformSafe(school)} <small>(${items.length})</small></h4><div class="table-responsive"><table><thead>${kind === 'actions' ? '<tr><th>Time</th><th>User</th><th>Action</th><th>Target</th><th>Result</th><th>Details</th></tr>' : '<tr><th>Time</th><th>Email</th><th>Result</th><th>Reason</th><th>IP</th></tr>'}</thead><tbody>${items.map(x => kind === 'actions' ? `<tr><td>${platformDate(x.createdAt)}</td><td>${platformSafe(x.actorName || x.actorEmail || '—')}<br><small>${platformSafe(x.actorEmail || '')}</small></td><td>${platformSafe(x.action || x.endpoint || '—')}</td><td>${platformSafe((x.targetType || x.details?.collection || '') + ' ' + (x.targetId || x.details?.documentId || ''))}</td><td>${outcomeBadge(x.outcome)}</td><td>${platformSafe(x.details?.reason || x.reason || (x.outcome === 'success' ? 'Completed' : 'Not completed'))}</td></tr>` : `<tr><td>${platformDate(x.createdAt)}</td><td>${platformSafe(x.email || '—')}</td><td>${outcomeBadge(x.outcome)}</td><td>${platformSafe(x.reason || '—')}</td><td>${platformSafe(x.ip || '—')}</td></tr>`).join('')}</tbody></table></div></section>`).join('');
+                if (auditBox) auditBox.innerHTML = audit.activities?.length ? renderGroups(audit.activities, 'actions') : '<p>No school staff actions recorded in the last five days.</p>';
+                if (loginBox) loginBox.innerHTML = attempts.attempts?.length ? renderGroups(attempts.attempts, 'logins') : '<p>No school staff login attempts recorded in the last five days.</p>';
             } catch (e) {
                 if (auditBox) auditBox.innerHTML = `<p style="color:#b91c1c;">${platformSafe(e.message)}</p>`;
                 if (loginBox) loginBox.innerHTML = `<p style="color:#b91c1c;">${platformSafe(e.message)}</p>`;
@@ -6499,30 +6516,31 @@ body:has(#authView) {
 
         function printStudentReport() {
             const html = getStudentReportDocumentHtml();
-            if (!html) return;
+            if (!html) { recordHeadteacherAuditAction('print','student_report','individual_report','failed','report_generation_failed'); return; }
             const win = window.open("", "_blank");
-            if (!win) return alert("Please allow pop-ups to print the report.");
-            win.document.write(html); win.document.close(); win.focus();
-            setTimeout(() => win.print(), 300);
+            if (!win) { recordHeadteacherAuditAction('print','student_report','individual_report','failed','popup_blocked'); return alert("Please allow pop-ups to print the report."); }
+            try { win.document.write(html); win.document.close(); win.focus(); recordHeadteacherAuditAction('print','student_report','individual_report','success','print_dialog_opened'); setTimeout(() => win.print(), 300); }
+            catch (e) { recordHeadteacherAuditAction('print','student_report','individual_report','failed',e.message); }
         }
 
         function downloadStudentReport() {
             const html = getStudentReportDocumentHtml();
-            if (!html) return;
-            const blob = new Blob([html], { type: "text/html" });
-            const url = URL.createObjectURL(blob); const a = document.createElement("a");
-            a.href = url; a.download = "student-report.html"; a.click(); URL.revokeObjectURL(url);
+            if (!html) { recordHeadteacherAuditAction('download','student_report','individual_report','failed','report_generation_failed'); return; }
+            try { const blob = new Blob([html], { type: "text/html" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "student-report.html"; a.click(); URL.revokeObjectURL(url); recordHeadteacherAuditAction('download','student_report','individual_report','success','download_requested'); }
+            catch(e) { recordHeadteacherAuditAction('download','student_report','individual_report','failed',e.message); }
         }
 
         function printAnnualCompiledReport() {
             const html=getStudentReportDocumentHtml("studentAnnualCompiledReport");
-            if(!html)return;
+            if(!html){recordHeadteacherAuditAction('print','annual_compiled_report','annual_report','failed','report_generation_failed');return;}
             const win=window.open("","_blank");
-            if(!win)return alert("Please allow pop-ups to print the annual report.");
-            win.document.write(html);win.document.close();win.focus();setTimeout(()=>win.print(),300);
+            if(!win){recordHeadteacherAuditAction('print','annual_compiled_report','annual_report','failed','popup_blocked');return alert("Please allow pop-ups to print the annual report.");}
+            try{win.document.write(html);win.document.close();win.focus();recordHeadteacherAuditAction('print','annual_compiled_report','annual_report','success','print_dialog_opened');setTimeout(()=>win.print(),300);}
+            catch(e){recordHeadteacherAuditAction('print','annual_compiled_report','annual_report','failed',e.message);}
         }
 
         function downloadAnnualCompiledReport() {
+            recordHeadteacherAuditAction('download', 'annual_compiled_report', 'annual_report');
             const html=getStudentReportDocumentHtml("studentAnnualCompiledReport");
             if(!html)return;
             const blob=new Blob([html],{type:"text/html"});
@@ -8913,15 +8931,15 @@ body:has(#authView) {
             const select = document.getElementById(selectId);
             const container = document.getElementById(containerId);
             const className = select ? String(select.value || '').trim() : '';
-            if (!className) { alert('Please select a class first.'); return; }
+            if (!className) { recordHeadteacherAuditAction('print', mode === 'score' ? 'class_score_sheet' : 'class_list', 'unselected_class', 'failed', 'no_class_selected'); alert('Please select a class first.'); return; }
             const table = container ? container.querySelector('table') : null;
-            if (!table) { alert('Load the class list before printing.'); return; }
+            if (!table) { recordHeadteacherAuditAction('print', mode === 'score' ? 'class_score_sheet' : 'class_list', className, 'failed', 'class_list_not_loaded'); alert('Load the class list before printing.'); return; }
 
             // Both current class-list tables place the student name in the second column.
             const names = Array.from(table.querySelectorAll('tbody tr'))
                 .map(row => (row.cells[1]?.textContent || '').trim())
                 .filter(Boolean);
-            if (!names.length) { alert('There are no student names to print.'); return; }
+            if (!names.length) { recordHeadteacherAuditAction('print', mode === 'score' ? 'class_score_sheet' : 'class_list', className, 'failed', 'no_students_to_print'); alert('There are no student names to print.'); return; }
 
             const title = mode === 'score' ? 'Class Score Sheet' : 'Class List';
             const rows = names.map(name => mode === 'score'
@@ -8932,7 +8950,7 @@ body:has(#authView) {
                 ? '<th>Student Name</th><th style="width:180px">Marks</th>'
                 : '<th>Student Name</th>';
             const popup = window.open('', '_blank');
-            if (!popup) { alert('Allow pop-ups for this site, then try printing again.'); return; }
+            if (!popup) { recordHeadteacherAuditAction('print', mode === 'score' ? 'class_score_sheet' : 'class_list', className, 'failed', 'popup_blocked'); alert('Allow pop-ups for this site, then try printing again.'); return; }
 
             popup.document.open();
             popup.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${title} - ${escapePrintText(className)}</title>
@@ -8953,6 +8971,7 @@ body:has(#authView) {
                 <script>window.onload=function(){window.focus();window.print();};<\/script>
                 </body></html>`);
             popup.document.close();
+            recordHeadteacherAuditAction('print', mode === 'score' ? 'class_score_sheet' : 'class_list', className, 'success', 'print_dialog_opened');
         }
 
         function escapePrintText(value) {
