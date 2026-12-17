@@ -2822,6 +2822,23 @@ body{
         </div>
     </div>
 
+    <!-- SUPER ADMIN EMAIL OTP VERIFICATION VIEW -->
+    <div id="superAdminOtpView" class="view-screen">
+      <div style="max-width:430px;margin:7vh auto;padding:26px;background:#fff;border-radius:16px;box-shadow:0 12px 35px rgba(15,23,42,.12);text-align:center;">
+        <div style="font-size:38px;margin-bottom:10px;">✉️</div>
+        <h2 style="margin:0 0 8px;color:#1e293b;">Verify your email</h2>
+        <p style="color:#64748b;line-height:1.5;">A six-digit login code has been sent to the registered Super Admin email address. Enter it below to continue.</p>
+        <form onsubmit="verifySuperAdminOtp(event)" style="margin-top:20px;">
+          <label for="superAdminOtpCode" style="display:block;text-align:left;font-weight:600;margin-bottom:8px;">Verification code</label>
+          <input id="superAdminOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required placeholder="6-digit code" style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #cbd5e1;border-radius:9px;font-size:22px;letter-spacing:8px;text-align:center;">
+          <button id="verifySuperAdminOtpBtn" type="submit" class="btn-auth-primary" style="width:100%;margin-top:16px;">Verify and continue</button>
+        </form>
+        <button id="resendSuperAdminOtpBtn" type="button" class="btn-secondary" onclick="resendSuperAdminOtp()" style="width:100%;margin-top:10px;">Resend code</button>
+        <p id="superAdminOtpMsg" role="status" style="min-height:24px;margin-top:12px;color:#475569;font-size:13px;"></p>
+        <button type="button" onclick="cancelSuperAdminOtpLogin()" style="border:0;background:transparent;color:#64748b;text-decoration:underline;padding:8px;">Cancel and sign out</button>
+      </div>
+    </div>
+
     <!-- 1.5 SUPER ADMIN DASHBOARD VIEW -->
     <div id="superAdminView" class="view-screen">
         <div class="app-container">
@@ -4082,6 +4099,9 @@ body{
         // administrator as an incomplete account while registration is in progress.
         let isSchoolRegistrationInProgress = false;
         const SUPER_ADMIN_EMAIL = "teshjunior438@gmail.com";
+        let superAdminOtpVerifiedUid = "";
+        let superAdminOtpRequestedUid = "";
+        let superAdminOtpBusy = false;
         let isGlobalPaymentEnabled = true;
         let cachedSchoolPaymentFees = { junior: 1000, senior: 1500 };
         let schoolPaidUntil = null;
@@ -5815,11 +5835,100 @@ body{
         }
 
         function logout() {
+            superAdminOtpVerifiedUid = "";
+            superAdminOtpRequestedUid = "";
             auth.signOut().then(() => {
                 submitAuthBtn.disabled = false;
                 submitAuthBtn.textContent = "Login";
                 showView('authView');
             });
+        }
+
+        async function superAdminOtpRequest(path, body = {}) {
+            const user = auth.currentUser;
+            if (!user) throw new Error("Please sign in again.");
+            const token = await user.getIdToken();
+            const response = await fetch(PAYMENT_SERVER_URL.replace(/\/$/, "") + path, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+                body: JSON.stringify(body)
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok || !data.success) throw new Error(data.message || "Verification request failed.");
+            return data;
+        }
+
+        async function requestSuperAdminOtp(force = false) {
+            const user = auth.currentUser;
+            if (!user) throw new Error("Please sign in again.");
+            if (!force && superAdminOtpRequestedUid === user.uid) return;
+            superAdminOtpRequestedUid = user.uid;
+            const msg = document.getElementById("superAdminOtpMsg");
+            if (msg) msg.textContent = "Sending verification code...";
+            try {
+                const result = await superAdminOtpRequest("/api/super-admin/otp/send");
+                if (msg) msg.textContent = result.message + " The code expires in 5 minutes.";
+                showView("superAdminOtpView");
+                setTimeout(() => document.getElementById("superAdminOtpCode")?.focus(), 100);
+            } catch (error) {
+                superAdminOtpRequestedUid = "";
+                if (msg) msg.textContent = error.message;
+                showView("superAdminOtpView");
+            }
+        }
+
+        async function verifySuperAdminOtp(event) {
+            if (event) event.preventDefault();
+            if (superAdminOtpBusy) return;
+            const input = document.getElementById("superAdminOtpCode");
+            const msg = document.getElementById("superAdminOtpMsg");
+            const button = document.getElementById("verifySuperAdminOtpBtn");
+            const code = String(input?.value || "").trim();
+            if (!/^\d{6}$/.test(code)) { if (msg) msg.textContent = "Enter all six digits."; return; }
+            superAdminOtpBusy = true;
+            if (button) { button.disabled = true; button.textContent = "Verifying..."; }
+            try {
+                await superAdminOtpRequest("/api/super-admin/otp/verify", { code });
+                const user = auth.currentUser;
+                if (!user) throw new Error("Your login session has ended. Please sign in again.");
+                superAdminOtpVerifiedUid = user.uid;
+                if (msg) msg.textContent = "Email verified.";
+                const profileSnap = await db.collection("users").doc(user.uid).get();
+                const profile = profileSnap.exists ? profileSnap.data() : {};
+                document.getElementById("superAdminNameDisplay").textContent = profile.name || "Super Admin";
+                showView("superAdminView");
+                initializePortalAnnouncements();
+            } catch (error) {
+                if (msg) msg.textContent = error.message;
+                if (input) input.value = "";
+            } finally {
+                superAdminOtpBusy = false;
+                if (button) { button.disabled = false; button.textContent = "Verify and continue"; }
+            }
+        }
+
+        async function resendSuperAdminOtp() {
+            const msg = document.getElementById("superAdminOtpMsg");
+            const button = document.getElementById("resendSuperAdminOtpBtn");
+            if (button) button.disabled = true;
+            try {
+                const result = await superAdminOtpRequest("/api/super-admin/otp/send");
+                if (msg) msg.textContent = result.message + " The code expires in 5 minutes.";
+                const input = document.getElementById("superAdminOtpCode");
+                if (input) input.value = "";
+            } catch (error) {
+                if (msg) msg.textContent = error.message;
+            } finally {
+                if (button) button.disabled = false;
+            }
+        }
+
+        async function cancelSuperAdminOtpLogin() {
+            superAdminOtpVerifiedUid = "";
+            superAdminOtpRequestedUid = "";
+            try { await auth.signOut(); } catch (_) {}
+            showView("authView");
+            displayMsg("You have been signed out.");
         }
 
         auth.onAuthStateChanged(async (user) => {
@@ -5874,6 +5983,10 @@ body{
                                 await auth.signOut();
                                 showView("authView");
                                 displayMsg("This account is not authorized as Super Admin.");
+                                return;
+                            }
+                            if (superAdminOtpVerifiedUid !== user.uid) {
+                                await requestSuperAdminOtp();
                                 return;
                             }
                             document.getElementById("superAdminNameDisplay").textContent = userData.name || "Super Admin";
@@ -5997,6 +6110,8 @@ body{
                     console.error("Auth state loading error: ", e);
                 }
             } else {
+                superAdminOtpVerifiedUid = "";
+                superAdminOtpRequestedUid = "";
                 showView("authView");
             }
         });
@@ -6473,6 +6588,8 @@ body:has(#authView) {
                             return;
                         }
                         pendingLoginRole = "superadmin";
+                        superAdminOtpVerifiedUid = "";
+                        superAdminOtpRequestedUid = "";
                         await auth.signInWithEmailAndPassword(SUPER_ADMIN_EMAIL, password);
                     } catch (err) {
                         pendingLoginRole = "";
