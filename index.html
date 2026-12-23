@@ -2728,7 +2728,7 @@ body{
                         <label for="userRole">Login As</label>
                         <select id="userRole" onchange="handleRoleChange(this.value)">
                             <option value="admin">Headteacher / Administrator</option>
-                            <option value="superadmin">Super Admin</option>
+                            <option value="superadmin">Support Staff</option>
                             <option value="teacher">Teacher</option>
                             <option value="student">Student / Parent Portal</option>
                         </select>
@@ -2809,7 +2809,7 @@ body{
                 </form>
 
                 <div style="margin-top: 20px; text-align: center; border-top: 1px solid #e2e8f0; padding-top: 15px;">
-                    <a href="javascript:void(0)" onclick="loginAsSuperAdmin()" style="color: #2563eb; text-decoration: none; font-weight: 600; font-size: 13px;">Login as Super Admin</a>
+                    <a href="javascript:void(0)" onclick="loginAsSuperAdmin()" style="color: #2563eb; text-decoration: none; font-weight: 600; font-size: 13px;">Login as Support Staff</a>
                     <div style="margin-top:10px;"><button type="button" class="btn-secondary" style="width:100%;" onclick="openForgotPassword()">Forgot password?</button></div>
                 </div>
                 <div style="margin-top:18px; padding-top:12px; border-top:1px solid #e2e8f0; text-align:left; font-size:12px; line-height:1.55; color:#475569;">
@@ -2827,7 +2827,7 @@ body{
       <div style="max-width:430px;margin:7vh auto;padding:26px;background:#fff;border-radius:16px;box-shadow:0 12px 35px rgba(15,23,42,.12);text-align:center;">
         <div style="font-size:38px;margin-bottom:10px;">✉️</div>
         <h2 style="margin:0 0 8px;color:#1e293b;">Verify your email</h2>
-        <p style="color:#64748b;line-height:1.5;">A six-digit login code has been sent to the registered Super Admin email address. Enter it below to continue.</p>
+        <p style="color:#64748b;line-height:1.5;">A six-digit login code has been sent to the registered Support Staff email address. Enter it below to continue.</p>
         <form onsubmit="verifySuperAdminOtp(event)" style="margin-top:20px;">
           <label for="superAdminOtpCode" style="display:block;text-align:left;font-weight:600;margin-bottom:8px;">Verification code</label>
           <input id="superAdminOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required placeholder="6-digit code" style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #cbd5e1;border-radius:9px;font-size:22px;letter-spacing:8px;text-align:center;">
@@ -2845,8 +2845,8 @@ body{
             <div class="header">
                 <button type="button" id="superAdminSidebarToggle" class="portal-sidebar-toggle" aria-label="Toggle menu" onclick="togglePortalSidebar('superAdminView')">☰</button>
                 <div>
-                    <h2>Super Admin Panel</h2>
-                    <p id="superAdminNameDisplay">Super Admin</p>
+                    <h2>Support Staff Panel</h2>
+                    <p id="superAdminNameDisplay">Support Staff</p>
                 </div>
             </div>
 <div class="mz-announcement" role="status"><div class="mz-announcement-track"><span>Welcome to the new school results portal. For any assistance, contact the Support Staff Department. Thank you.</span></div></div>
@@ -2861,8 +2861,9 @@ body{
                 <div class="admin-card" onclick="openSuperAdminSection('saTabPaymentControl')"><div class="icon">💳</div><div class="title">Control Payment</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabManuals')"><div class="icon">📖</div><div class="title">MANUALS</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabAnnouncements')"><div class="icon">📢</div><div class="title">UPDATE / ANNOUNCEMENT</div></div>
+                <div class="admin-card" onclick="openSuperAdminSection('saTabSmsCredits')"><div class="icon">📱</div><div class="title">SMS Credit Management</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabCommunication')"><div class="icon">💬</div><div class="title">Communication / Messaging</div></div>
-                <div class="admin-card" onclick="openSuperAdminSection('saTabPlatformStats')"><div class="icon">📊</div><div class="title">Super Admin Centre</div></div>
+                <div class="admin-card" onclick="openSuperAdminSection('saTabPlatformStats')"><div class="icon">📊</div><div class="title">Support Staff Centre</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabInterventions')"><div class="icon">🛠️</div><div class="title">School Intervention Centre</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabBackups')"><div class="icon">☁️</div><div class="title">Automatic Backups</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabSecurityAudit')"><div class="icon">🛡️</div><div class="title">Security & Audit Centre</div></div>
@@ -2887,8 +2888,9 @@ body{
                 <div class="picture-action" onclick="openSuperAdminSection('saTabAnnouncements')">
                     <div class="picture-action-icon">📢</div><div class="picture-action-title">UPDATE / ANNOUNCEMENT <span id="saAnnouncementBadge" class="notification-badge" style="display:none;">0</span></div>
                 </div>
+                <div class="picture-action" onclick="openSuperAdminSection('saTabSmsCredits')"><div class="picture-action-icon">📱</div><div class="picture-action-title">SMS Credit Management</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabCommunication')"><div class="picture-action-icon">💬</div><div class="picture-action-title">Communication / Messaging <span id="saMessagesBadge" class="notification-badge" style="display:none;">0</span></div></div>
-                <div class="picture-action" onclick="openSuperAdminSection('saTabPlatformStats')"><div class="picture-action-icon">📊</div><div class="picture-action-title">Super Admin Centre</div></div>
+                <div class="picture-action" onclick="openSuperAdminSection('saTabPlatformStats')"><div class="picture-action-icon">📊</div><div class="picture-action-title">Support Staff Centre</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabInterventions')"><div class="picture-action-icon">🛠️</div><div class="picture-action-title">School Intervention Centre</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabBackups')"><div class="picture-action-icon">☁️</div><div class="picture-action-title">Automatic Backups</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabSecurityAudit')"><div class="picture-action-icon">🛡️</div><div class="picture-action-title">Security & Audit Centre</div></div>
@@ -2896,7 +2898,7 @@ body{
             </div>
 
             <div id="superAdminSectionsContainer" style="display: none;">
-                <button class="btn-secondary" style="margin-bottom: 16px;" onclick="closeSuperAdminSection()">← Back to Super Admin Menu</button>
+                <button class="btn-secondary" style="margin-bottom: 16px;" onclick="closeSuperAdminSection()">← Back to Support Staff Menu</button>
                 <div class="dashboard-card">
                     <div id="saTabRegisteredSchools" class="tab-pane">
                         <h3>Registered Schools</h3>
@@ -2926,7 +2928,7 @@ body{
                             </select>
                             <button type="button" class="btn-primary" style="margin-top:12px;" onclick="openSelectedSupportTestingPortal()">Login</button>
                         </div>
-                        <p style="font-size:12px;color:#92400e;margin-top:14px;">Support access uses an existing account in the selected school. Headteacher access opens the school administrator account; Teacher and Student access randomly selects an active existing account. Changes and requests are saved to the school records using the normal portal workflows. Use Exit Support to return to the Super Admin panel.</p>
+                        <p style="font-size:12px;color:#92400e;margin-top:14px;">Support access uses an existing account in the selected school. Headteacher access opens the school administrator account; Teacher and Student access randomly selects an active existing account. Changes and requests are saved to the school records using the normal portal workflows. Use Exit Support to return to the Support Staff panel.</p>
                     </div>
                     <div id="saTabVerification" class="tab-pane">
                         <h3>School Verification</h3>
@@ -2935,7 +2937,7 @@ body{
                     </div>
                     
                     <div id="saTabPlatformStats" class="tab-pane">
-                        <h3>Super Admin Centre</h3>
+                        <h3>Support Staff Centre</h3>
                         <p style="color:#64748b;margin:8px 0 16px;">Live totals are calculated from records currently stored in Firebase.</p>
                         <div id="saPlatformStatsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:16px 0;"><p>Loading platform statistics...</p></div>
                         <button type="button" class="btn-primary" onclick="loadPlatformStats()">Refresh Statistics</button>
@@ -2999,7 +3001,7 @@ body{
 
                     <div id="saTabMaintenance" class="tab-pane">
                         <h3>Platform Maintenance Mode</h3>
-                        <p style="color:#64748b;margin:8px 0 16px;">Display a maintenance notice to school users. Super Admin access and the M-PESA callback endpoint remain available.</p>
+                        <p style="color:#64748b;margin:8px 0 16px;">Display a maintenance notice to school users. Support Staff access and the M-PESA callback endpoint remain available.</p>
                         <div class="control-card"><div class="control-info"><h4>Maintenance status</h4><p id="saMaintenanceStatus">Loading settings...</p></div><div class="control-actions"><label class="toggle-switch"><input type="checkbox" id="saMaintenanceEnabled"><span class="slider"></span></label></div></div>
                         <div class="auth-form-group"><label for="saMaintenanceMessage">Message shown to school users</label><textarea id="saMaintenanceMessage" rows="4" maxlength="1000" placeholder="The portal is temporarily unavailable while we carry out maintenance."></textarea></div>
                         <div class="auth-form-group"><label for="saMaintenanceStart">Scheduled start (optional)</label><input type="datetime-local" id="saMaintenanceStart"></div>
@@ -3048,7 +3050,7 @@ body{
 
                         <div class="dashboard-card" style="margin-top:20px;border:1px solid #f59e0b;">
                             <h3 style="margin-bottom:8px;color:#92400e;">Manual School Subscription Activation</h3>
-                            <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Use when a school reports that it has paid but its subscription was not activated. Select the school and grant 120 days of access. This action is restricted to the authorized Super Admin and is recorded in the audit log.</p>
+                            <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Use when a school reports that it has paid but its subscription was not activated. Select the school and grant 120 days of access. This action is restricted to the authorized Support Staff and is recorded in the audit log.</p>
                             <div class="auth-form-group">
                                 <label for="saSupportActivationSchool">Select School</label>
                                 <select id="saSupportActivationSchool" onchange="showSelectedSupportActivationSchool()">
@@ -3059,6 +3061,30 @@ body{
                             <button type="button" id="saGrant120DaysBtn" class="btn-success" onclick="grantSelectedSchoolSupportActivation()" disabled>Activate 120 Days</button>
                             <p id="saGrant120DaysFeedback" class="msg" style="display:none;text-align:left;" aria-live="polite"></p>
                         </div>
+                    </div>
+
+                    <div id="saTabSmsCredits" class="tab-pane">
+                        <h3>Texin SMS Credit Management</h3>
+                        <p style="color:#64748b;">Buy SMS credits into the central MyRezultz account, then allocate units to individual schools.</p>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;">
+                            <div style="background:#eef6ff;padding:12px;border-radius:10px;min-width:135px;flex:1;"><small>Texin balance</small><h2 id="texinProviderBalance">—</h2><small>SMS units</small></div>
+                            <div style="background:#f0fdf4;padding:12px;border-radius:10px;min-width:135px;flex:1;"><small>Allocated to schools</small><h2 id="texinAllocatedBalance">—</h2><small>SMS units</small></div>
+                            <div style="background:#fff7ed;padding:12px;border-radius:10px;min-width:135px;flex:1;"><small>Available to allocate</small><h2 id="texinAvailableBalance">—</h2><small>SMS units</small></div>
+                        </div>
+                        <button type="button" class="btn-primary" onclick="loadTexinSmsAdmin()">Refresh Texin Balance</button>
+                        <hr style="margin:18px 0;border:0;border-top:1px solid #e2e8f0;">
+                        <h4>Buy SMS Credits (M-PESA)</h4>
+                        <div class="auth-form-group"><label>Amount (KSh; minimum 50)</label><input id="texinTopupAmount" type="number" min="50" step="1" placeholder="e.g. 500"></div>
+                        <div class="auth-form-group"><label>M-PESA phone number</label><input id="texinTopupPhone" type="tel" inputmode="tel" placeholder="07XXXXXXXX or 2547XXXXXXXX"></div>
+                        <button type="button" class="btn-primary" onclick="startTexinTopup()">Buy SMS Credits</button>
+                        <div id="texinTopupResult" style="margin-top:10px;" aria-live="polite"></div>
+                        <hr style="margin:18px 0;border:0;border-top:1px solid #e2e8f0;">
+                        <h4>Allocate SMS Credits to a School</h4>
+                        <div class="auth-form-group"><label>School</label><select id="texinAllocateSchool"><option value="">Loading schools...</option></select></div>
+                        <div class="auth-form-group"><label>SMS units to allocate</label><input id="texinAllocateUnits" type="number" min="1" step="1" placeholder="e.g. 500"></div>
+                        <button type="button" class="btn-primary" onclick="allocateTexinSms()">Allocate Credits</button>
+                        <div id="texinAllocationResult" style="margin-top:10px;" aria-live="polite"></div>
+                        <div id="texinSchoolWalletTable" style="margin-top:18px;overflow-x:auto;"></div>
                     </div>
 
                     <div id="saTabCommunication" class="tab-pane">
@@ -3160,7 +3186,7 @@ body{
             <div id="pendingVerificationNotice" class="dashboard-card" style="display: none; text-align: center; padding: 40px 20px; background: #fff8e6; border: 1px solid #ffe082;">
                 <div style="font-size: 50px; margin-bottom: 15px;">⏳</div>
                 <h2 style="color: #b78103; margin-bottom: 10px;">Waiting / Pending for Verification</h2>
-                <p style="color: #5d4037; font-size: 14px; max-width: 500px; margin: 0 auto;">Your school registration is currently pending verification by the Super Administrator. Once verified, all admin panel features will be unlocked.</p>
+                <p style="color: #5d4037; font-size: 14px; max-width: 500px; margin: 0 auto;">Your school registration is currently pending verification by the Support Staff. Once verified, all admin panel features will be unlocked.</p>
             </div>
 
 
@@ -3323,7 +3349,7 @@ body{
 
                     <div id="tabInterventionCentre" class="tab-pane">
                         <h3>School Intervention Centre</h3>
-                        <p style="color:#64748b;margin:8px 0 16px;">Report technical, payment, account, upload, examination or report-card problems to the Super Admin. Track progress and confirm when resolved.</p>
+                        <p style="color:#64748b;margin:8px 0 16px;">Report technical, payment, account, upload, examination or report-card problems to the Support Staff. Track progress and confirm when resolved.</p>
                         <form id="schoolInterventionForm" onsubmit="submitSchoolIntervention(event)">
                             <div class="auth-form-group"><label for="interventionCategory">Problem category</label><select id="interventionCategory" required><option value="">Select category</option><option value="payments">Payments / Subscription</option><option value="firebase">Firebase / Database</option><option value="cloudinary">Photos / Uploads / Cloudinary</option><option value="access">Login / Account Access</option><option value="examinations">Examinations / Marks</option><option value="reports">Report Cards / Printing</option><option value="other">Other</option></select></div>
                             <div class="auth-form-group"><label for="interventionTitle">Short title</label><input id="interventionTitle" maxlength="160" required placeholder="Briefly describe the problem"></div>
@@ -3802,8 +3828,8 @@ body{
 
                     <div id="tabCommunication" class="tab-pane">
                         <h3>Communication / Messaging</h3>
-                        <p style="color:#64748b;margin:8px 0 16px;">Send a private message to the MyRezultz Super Admin and view replies here.</p>
-                        <div class="communication-chat communication-headteacher-chat"><div class="communication-chat-heading">Conversation with Super Admin</div><div id="headteacherConversationMessages" class="communication-messages"><p>Loading conversation...</p></div>
+                        <p style="color:#64748b;margin:8px 0 16px;">Send a private message to the MyRezultz Support Staff and view replies here.</p>
+                        <div class="communication-chat communication-headteacher-chat"><div class="communication-chat-heading">Conversation with Support Staff</div><div id="headteacherConversationMessages" class="communication-messages"><p>Loading conversation...</p></div>
                             <form id="headteacherMessageForm" class="communication-compose" onsubmit="sendHeadteacherMessage(event)"><textarea id="headteacherMessageText" rows="3" placeholder="Write your message to the Super Admin..." required maxlength="5000"></textarea><button class="btn-primary" type="submit">Send Message</button></form>
                             <p id="headteacherCommunicationStatus" class="communication-status" aria-live="polite"></p>
                         </div>
@@ -3811,13 +3837,13 @@ body{
 
                     <div id="tabAnnouncements" class="tab-pane">
                         <h3>UPDATE / ANNOUNCEMENT <span id="adminAnnouncementBadgeInside" class="notification-badge" style="display:none;">0</span></h3>
-                        <p style="font-size:13px; color:#64748b; margin-bottom:16px;">View announcements and updates published by the Super Administrator.</p>
+                        <p style="font-size:13px; color:#64748b; margin-bottom:16px;">View announcements and updates published by the Support Staff.</p>
                         <div id="adminAnnouncementsContainer" class="table-responsive" style="margin-top:16px;"></div>
                     </div>
 
                     <div id="tabManuals" class="tab-pane">
                         <h3>MANUALS</h3>
-                        <p style="font-size:13px; color:#64748b; margin-bottom:16px;">View manuals uploaded by the Super Administrator.</p>
+                        <p style="font-size:13px; color:#64748b; margin-bottom:16px;">View manuals uploaded by the Support Staff.</p>
                         <div id="adminManualsContainer" class="table-responsive" style="margin-top:16px;"></div>
                     </div>
                 </div>
@@ -3943,13 +3969,13 @@ body{
 
                     <div id="tTabAnnouncements" class="tab-pane">
                         <h3>UPDATE / ANNOUNCEMENT <span id="teacherAnnouncementBadgeInside" class="notification-badge" style="display:none;">0</span></h3>
-                        <p style="font-size:13px; color:#64748b; margin-bottom:16px;">View announcements and updates published by the Super Administrator.</p>
+                        <p style="font-size:13px; color:#64748b; margin-bottom:16px;">View announcements and updates published by the Support Staff.</p>
                         <div id="teacherAnnouncementsContainer" class="table-responsive" style="margin-top:16px;"></div>
                     </div>
 
                     <div id="tTabManuals" class="tab-pane">
                         <h3>MANUALS</h3>
-                        <p style="font-size:13px; color:#64748b; margin-bottom:16px;">View manuals uploaded by the Super Administrator.</p>
+                        <p style="font-size:13px; color:#64748b; margin-bottom:16px;">View manuals uploaded by the Support Staff.</p>
                         <div id="teacherManualsContainer" class="table-responsive" style="margin-top:16px;"></div>
                     </div>
                 </div>
@@ -4070,7 +4096,7 @@ body{
 
         var msg = document.getElementById('authMsg');
         if (msg) {
-            msg.textContent = 'Ready for Super Admin authentication.';
+            msg.textContent = 'Ready for Support Staff authentication.';
             msg.className = 'msg';
         }
     };
@@ -4813,7 +4839,7 @@ body{
             } catch (error) {
                 console.error("Users tab school loading error:", error);
                 if (select) select.innerHTML = '<option value="">Unable to load schools</option>';
-                if (message) message.textContent = "Could not load schools. Confirm that your Super Admin account can read school records.";
+                if (message) message.textContent = "Could not load schools. Confirm that your Support Staff account can read school records.";
             }
         }
 
@@ -4933,7 +4959,7 @@ body{
                 banner.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#7c2d12;color:#fff;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;box-shadow:0 2px 10px #0003;";
                 document.body.appendChild(banner);
             }
-            banner.innerHTML = `<span>SUPPORT ACCESS — ${esc(roleLabel)}<br><small style="font-weight:400">${esc(supportTestingSchool?.name || "")} · ${personName ? esc(personName) : "Selected school account"} · Changes save normally</small></span><button id="supportTestingExitButton" type="button" onclick="exitSupportTestingMode()" style="background:#fff;color:#7c2d12;border:0;border-radius:8px;padding:9px 12px;font-weight:700;white-space:nowrap;">Exit to Super Admin</button>`;
+            banner.innerHTML = `<span>SUPPORT ACCESS — ${esc(roleLabel)}<br><small style="font-weight:400">${esc(supportTestingSchool?.name || "")} · ${personName ? esc(personName) : "Selected school account"} · Changes save normally</small></span><button id="supportTestingExitButton" type="button" onclick="exitSupportTestingMode()" style="background:#fff;color:#7c2d12;border:0;border-radius:8px;padding:9px 12px;font-weight:700;white-space:nowrap;">Exit to Support Staff</button>`;
             document.body.style.paddingTop = "62px";
         }
 
@@ -5077,7 +5103,7 @@ body{
             const saView = document.getElementById("superAdminView");
             if (saView) { saView.style.removeProperty("display"); saView.style.removeProperty("visibility"); saView.style.removeProperty("pointer-events"); saView.classList.add("active"); }
             showSuperAdminDashboard();
-            alert("Support access ended. You have been returned to the Super Admin panel. Changes already saved through the portal remain in the school's records.");
+            alert("Support access ended. You have been returned to the Support Staff panel. Changes already saved through the portal remain in the school's records.");
         }
 
         function openSuperAdminSection(tabId) {
@@ -5213,7 +5239,7 @@ body{
             const form = document.getElementById('announcementForm');
             const button = form?.querySelector('button[type="submit"]');
             if (!type || !title || !message) { alert('Please complete the type, topic/headline and message.'); return; }
-            if (!auth.currentUser) { alert('Please sign in as Super Admin before publishing.'); return; }
+            if (!auth.currentUser) { alert('Please sign in as Support Staff before publishing.'); return; }
             if (button) { button.disabled = true; button.textContent = 'Publishing and sending emails...'; }
             try {
                 const token = await auth.currentUser.getIdToken();
@@ -5504,7 +5530,7 @@ body{
             box.innerHTML = '<p>Loading live statistics...</p>';
             try {
                 const data = await superAdminSchoolApi('/api/platform/statistics');
-                const labels = { schools:'Registered schools', users:'All user accounts', headteachers:'Headteachers / Admins', superAdmins:'Super Admins', students:'Students', teachers:'Teachers', classes:'Classes', subjects:'Subjects', marks:'Mark records', studentResults:'Compiled results', mpesaTransactions:'M-PESA transactions', interventionCases:'Intervention cases', suspendedSchools:'Suspended schools', pendingVerification:'Pending verification' };
+                const labels = { schools:'Registered schools', users:'All user accounts', headteachers:'Headteachers / Admins', superAdmins:'Support Staff Accounts', students:'Students', teachers:'Teachers', classes:'Classes', subjects:'Subjects', marks:'Mark records', studentResults:'Compiled results', mpesaTransactions:'M-PESA transactions', interventionCases:'Intervention cases', suspendedSchools:'Suspended schools', pendingVerification:'Pending verification' };
                 box.innerHTML = Object.entries(labels).map(([key,label]) => `<div class="dashboard-card" style="margin:0;padding:14px;"><div style="font-size:12px;color:#64748b;">${platformSafe(label)}</div><strong style="display:block;font-size:25px;color:#1e3a8a;margin-top:6px;">${Number(data.counts?.[key] || 0).toLocaleString()}</strong></div>`).join('');
             } catch (e) { box.innerHTML = `<p style="color:#b91c1c;">${platformSafe(e.message)}</p>`; }
         }
@@ -5522,7 +5548,7 @@ body{
 
         async function setSchoolSuspension(encodedId, suspended) {
             const schoolId = decodeURIComponent(encodedId);
-            const reason = suspended ? (prompt('Enter the reason for suspending this school:') || '') : 'Restored by Super Admin';
+            const reason = suspended ? (prompt('Enter the reason for suspending this school:') || '') : 'Restored by Support Staff';
             if (suspended && !reason.trim()) return;
             if (!confirm(suspended ? 'Suspend this school account? Its records and historical results will remain intact.' : 'Restore access for this school?')) return;
             try {
@@ -5652,7 +5678,7 @@ body{
                     const status = String(m.status || 'sent').toLowerCase();
                     ticks = status === 'read' ? '<span class="communication-ticks read" title="Read">✓✓</span>' : status === 'delivered' ? '<span class="communication-ticks" title="Delivered">✓✓</span>' : '<span class="communication-ticks" title="Sent">✓</span>';
                 }
-                return `<div class="communication-message ${fromSA ? 'from-superadmin' : 'from-headteacher'}"><small>${communicationSafeText(fromSA ? 'Super Admin' : (m.senderName || 'Headteacher'))} · ${communicationSafeText(communicationDate(m.createdAt))}</small><div class="communication-message-text">${communicationSafeText(m.text || '')}</div><div class="communication-message-meta">${ticks}</div></div>`;
+                return `<div class="communication-message ${fromSA ? 'from-superadmin' : 'from-headteacher'}"><small>${communicationSafeText(fromSA ? 'Support Staff' : (m.senderName || 'Headteacher'))} · ${communicationSafeText(communicationDate(m.createdAt))}</small><div class="communication-message-text">${communicationSafeText(m.text || '')}</div><div class="communication-message-meta">${ticks}</div></div>`;
             }).join('');
             container.scrollTop = container.scrollHeight;
         }
@@ -5685,7 +5711,7 @@ body{
                 const data = await communicationApi('/api/messages/send', { method: 'POST', body: JSON.stringify({ message }) });
                 input.value = '';
                 await loadHeadteacherConversation();
-                if (status) { status.dataset.notice = '1'; status.textContent = data.emailSent ? 'Message sent. Email notification delivered to the Super Admin.' : 'Message sent and saved. Email notification could not be sent: ' + (data.emailError || 'Check Resend settings on Render.'); }
+                if (status) { status.dataset.notice = '1'; status.textContent = data.emailSent ? 'Message sent. Email notification delivered to the Support Staff.' : 'Message sent and saved. Email notification could not be sent: ' + (data.emailError || 'Check Resend settings on Render.'); }
             } catch (err) { if (status) status.textContent = 'Message could not be sent: ' + err.message; }
             finally { if (button) { button.disabled = false; button.textContent = 'Send Message'; } }
         }
@@ -5774,7 +5800,7 @@ body{
             if (!announcementId) { alert('Could not identify this announcement.'); return; }
             const confirmed = confirm('Delete this update/announcement? It will be removed from the portal for everyone. This cannot be undone.');
             if (!confirmed) return;
-            if (!auth.currentUser) { alert('Please sign in as Super Admin before deleting a message.'); return; }
+            if (!auth.currentUser) { alert('Please sign in as Support Staff before deleting a message.'); return; }
             try {
                 // The Firestore security rules must restrict announcement deletion to the authorized Super Admin.
                 await db.collection('announcements').doc(announcementId).delete();
@@ -5783,7 +5809,7 @@ body{
                 updateAnnouncementBadges();
             } catch (err) {
                 console.error('Delete announcement error:', err);
-                alert('Could not delete this message. Check the Firestore security rules and confirm that Super Admin is allowed to delete announcements.');
+                alert('Could not delete this message. Check the Firestore security rules and confirm that Support Staff is allowed to delete announcements.');
             }
         }
 
@@ -5879,7 +5905,7 @@ body{
             document.getElementById('userRole').value = 'superadmin';
             handleRoleChange('superadmin');
             document.getElementById('email').value = SUPER_ADMIN_EMAIL;
-            displayMsg('Ready for Super Admin authentication.', false);
+            displayMsg('Ready for Support Staff authentication.', false);
         }
 
         function logout() {
@@ -5943,7 +5969,7 @@ body{
                 if (msg) msg.textContent = "Email verified.";
                 const profileSnap = await db.collection("users").doc(user.uid).get();
                 const profile = profileSnap.exists ? profileSnap.data() : {};
-                document.getElementById("superAdminNameDisplay").textContent = profile.name || "Super Admin";
+                document.getElementById("superAdminNameDisplay").textContent = profile.name || "Support Staff";
                 showView("superAdminView");
                 initializePortalAnnouncements();
             } catch (error) {
@@ -5993,7 +6019,7 @@ body{
                         user.uid === "poCXRhSUZpfKdw3peXyS34jLL9u2" &&
                         String(user.email || "").trim().toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase()) {
                         await db.collection("users").doc(user.uid).set({
-                            name: "Super Admin",
+                            name: "Support Staff",
                             email: SUPER_ADMIN_EMAIL,
                             role: "superadmin"
                         }, { merge: true });
@@ -6004,11 +6030,11 @@ body{
                         currentSchoolId = userData.schoolId || "";
                         if (window.__myRezultzLoginAuditUid !== user.uid) { window.__myRezultzLoginAuditUid = user.uid; recordSuccessfulLogin(); }
                         checkPlatformMaintenance();
-                        if (userData.suspended === true || userData.accessStatus === "suspended") { await auth.signOut(); showView("authView"); displayMsg("This account has been suspended. Please contact the Super Admin."); return; }
+                        if (userData.suspended === true || userData.accessStatus === "suspended") { await auth.signOut(); showView("authView"); displayMsg("This account has been suspended. Please contact the Support Staff."); return; }
 
                         if (pendingLoginRole === "superadmin" && String(user.email || "").toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase() && userData.role !== "superadmin") {
                             await db.collection("users").doc(user.uid).set({
-                                name: "Super Admin",
+                                name: "Support Staff",
                                 email: SUPER_ADMIN_EMAIL,
                                 role: "superadmin"
                             }, { merge: true });
@@ -6030,14 +6056,14 @@ body{
                             if (String(user.email || "").toLowerCase() !== SUPER_ADMIN_EMAIL.toLowerCase() || String(userData.email || "").toLowerCase() !== SUPER_ADMIN_EMAIL.toLowerCase()) {
                                 await auth.signOut();
                                 showView("authView");
-                                displayMsg("This account is not authorized as Super Admin.");
+                                displayMsg("This account is not authorized as Support Staff.");
                                 return;
                             }
                             if (superAdminOtpVerifiedUid !== user.uid) {
                                 await requestSuperAdminOtp();
                                 return;
                             }
-                            document.getElementById("superAdminNameDisplay").textContent = userData.name || "Super Admin";
+                            document.getElementById("superAdminNameDisplay").textContent = userData.name || "Support Staff";
                             showView("superAdminView");
                             initializePortalAnnouncements();
                         } else if (userData.role === "admin") {
@@ -6053,12 +6079,12 @@ body{
                                 if (!schoolDoc.exists) {
                                     await auth.signOut();
                                     showView("authView");
-                                    displayMsg("This school account no longer exists. Please contact the Super Admin.");
+                                    displayMsg("This school account no longer exists. Please contact the Support Staff.");
                                     return;
                                 }
                                 if (schoolDoc.exists) {
                                     const schoolData = schoolDoc.data();
-                                    if (schoolData.suspended === true || schoolData.accessStatus === "suspended") { await auth.signOut(); showView("authView"); displayMsg("Your school account is currently suspended. Please contact the Super Admin."); return; }
+                                    if (schoolData.suspended === true || schoolData.accessStatus === "suspended") { await auth.signOut(); showView("authView"); displayMsg("Your school account is currently suspended. Please contact the Support Staff."); return; }
                                     currentSchoolName = schoolData.name || "School";
                                     currentSchoolType = schoolData.schoolType || "junior";
                                     currentSchoolEmail = schoolData.email || "";
@@ -6118,11 +6144,11 @@ body{
                                 return;
                             }
                             const teacherSchoolSnap = await db.collection("schools").doc(currentSchoolId).get();
-                            if (teacherSchoolSnap.exists && (teacherSchoolSnap.data().suspended === true || teacherSchoolSnap.data().accessStatus === "suspended")) { await auth.signOut(); showView("authView"); displayMsg("This school account is currently suspended. Please contact the Super Admin."); return; }
+                            if (teacherSchoolSnap.exists && (teacherSchoolSnap.data().suspended === true || teacherSchoolSnap.data().accessStatus === "suspended")) { await auth.signOut(); showView("authView"); displayMsg("This school account is currently suspended. Please contact the Support Staff."); return; }
                             if (!teacherSchoolSnap.exists) {
                                 await auth.signOut();
                                 showView("authView");
-                                displayMsg("This school account no longer exists. Please contact the Super Admin.");
+                                displayMsg("This school account no longer exists. Please contact the Support Staff.");
                                 return;
                             }
                             document.getElementById("teacherNameDisplay").textContent = userData.name || "Teacher";
@@ -6138,7 +6164,7 @@ body{
                             const studentData = studentSnap.data();
                             const studentSchoolId = studentData.schoolId || "";
                             const studentSchoolSnap = studentSchoolId ? await db.collection("schools").doc(studentSchoolId).get() : null;
-                            if (studentSchoolSnap?.exists && (studentSchoolSnap.data().suspended === true || studentSchoolSnap.data().accessStatus === "suspended")) { await auth.signOut(); showView("authView"); displayMsg("This school account is currently suspended. Please contact the Super Admin."); return; }
+                            if (studentSchoolSnap?.exists && (studentSchoolSnap.data().suspended === true || studentSchoolSnap.data().accessStatus === "suspended")) { await auth.signOut(); showView("authView"); displayMsg("This school account is currently suspended. Please contact the Support Staff."); return; }
                             if (!studentSchoolId || !studentSchoolSnap?.exists) {
                                 await auth.signOut();
                                 showView("authView");
@@ -6151,7 +6177,7 @@ body{
                         } else {
                             await auth.signOut();
                             showView("authView");
-                            displayMsg("This account no longer has an active portal profile. Please contact the Super Admin.");
+                            displayMsg("This account no longer has an active portal profile. Please contact the Support Staff.");
                         }
                     }
                 } catch (e) {
@@ -6633,7 +6659,7 @@ body:has(#authView) {
                         submitAuthBtn.disabled = true;
                         submitAuthBtn.textContent = "Authenticating...";
                         if (email.toLowerCase() !== SUPER_ADMIN_EMAIL.toLowerCase()) {
-                            displayMsg("Only the authorized Super Admin email can access the Super Admin panel.");
+                            displayMsg("Only the authorized Support Staff email can access the Support Staff panel.");
                             return;
                         }
                         pendingLoginRole = "superadmin";
@@ -6643,7 +6669,7 @@ body:has(#authView) {
                     } catch (err) {
                         pendingLoginRole = "";
                         recordFailedLogin(email, 'superadmin_authentication_failed', 'superadmin');
-                        displayMsg("Super Admin Authentication Failed: " + err.message);
+                        displayMsg("Support Staff Authentication Failed: " + err.message);
                     } finally {
                         submitAuthBtn.disabled = false;
                         submitAuthBtn.textContent = "Login";
@@ -6736,13 +6762,13 @@ body:has(#authView) {
                         );
                         const noticeResult = await noticeResponse.json().catch(() => ({}));
                         if (noticeResponse.ok && noticeResult.success) {
-                            registrationNotice = " Registration details have been emailed to the Super Admin for verification.";
+                            registrationNotice = " Registration details have been emailed to the Support Staff for verification.";
                         } else {
-                            registrationNotice = " School was created, but the Super Admin email was not sent. Reason: " + (noticeResult.emailReason || noticeResult.message || "Email service did not confirm delivery.");
+                            registrationNotice = " School was created, but the Support Staff email was not sent. Reason: " + (noticeResult.emailReason || noticeResult.message || "Email service did not confirm delivery.");
                             console.warn("School registration email:", noticeResult.message || "Unknown error");
                         }
                     } catch (emailError) {
-                        registrationNotice = " School was created, but the Super Admin email could not be sent. Reason: " + (emailError.message || "Network or email-service error.");
+                        registrationNotice = " School was created, but the Support Staff email could not be sent. Reason: " + (emailError.message || "Network or email-service error.");
                         console.warn("School registration email error:", emailError);
                     }
 
@@ -8125,7 +8151,7 @@ body:has(#authView) {
             };
             const schoolId = select ? String(select.value || "").trim() : "";
             if (!schoolId) { show("Select a school first.", false); return; }
-            if (!firebase.auth().currentUser) { show("Your Super Admin session has expired. Sign in again.", false); return; }
+            if (!firebase.auth().currentUser) { show("Your Support Staff session has expired. Sign in again.", false); return; }
             const schoolName = select.selectedOptions && select.selectedOptions[0] ? select.selectedOptions[0].textContent : schoolId;
             if (!window.confirm(`Confirm 120-day subscription activation for ${schoolName}? This action will update the school's actual subscription.`)) return;
             try {
@@ -8485,7 +8511,6 @@ body:has(#authView) {
         async function sendHeadteacherBulkSms(event) {
             event.preventDefault();
             const status = document.getElementById('headteacherSmsSendStatus');
-            const button = document.getElementById('headteacherSmsSendButton');
             const audience = document.getElementById('headteacherSmsAudience')?.value || '';
             const type = document.getElementById('headteacherSmsType')?.value || '';
             const customType = document.getElementById('headteacherSmsCustomType')?.value.trim() || '';
@@ -8494,38 +8519,7 @@ body:has(#authView) {
                 if (status) status.textContent = 'Select recipients and message type, then write your message.';
                 return;
             }
-            if (message.length > 1000) { if (status) status.textContent = 'Your message cannot exceed 1,000 characters.'; return; }
-            if (button) { button.disabled = true; button.textContent = 'Preparing SMS...'; }
-            if (status) status.textContent = 'Checking parent/guardian contacts and estimated SMS usage...';
-            try {
-                const preview = await communicationApi('/api/sms/school/preview', { method:'POST', body:JSON.stringify({audience,message}) });
-                if (!preview.recipientCount) throw new Error('No valid parent/guardian phone numbers were found for this audience. Add or correct contacts in Registered Data first.');
-                if (Number(preview.balanceUnits || 0) < Number(preview.estimatedUnits || 0)) throw new Error(`Insufficient SMS balance. Estimated use: ${preview.estimatedUnits} units; available: ${preview.balanceUnits} units.`);
-                const audienceLabel = audience === '__ALL__' ? 'all parents/guardians in the school' : `parents/guardians of ${audience}`;
-                const confirmed = confirm(`Send this ${type === 'Other' ? customType : type} message to ${preview.recipientCount} unique parent/guardian phone numbers (${audienceLabel})?
-
-Estimated SMS units: ${preview.estimatedUnits}
-Available balance: ${preview.balanceUnits}
-Contacts missing/invalid: ${preview.missingContacts}
-
-Only continue if the school is authorised to contact these parents.`);
-                if (!confirmed) { if (status) status.textContent = 'Sending cancelled. No SMS was sent.'; return; }
-                if (button) button.textContent = 'Sending SMS...';
-                if (status) status.textContent = 'Submitting the message to Texin. Please do not close this page or press Send again.';
-                const requestId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `sms_${Date.now()}_${Math.random().toString(36).slice(2,10)}`;
-                const result = await communicationApi('/api/sms/school/send', { method:'POST', body:JSON.stringify({audience,message,messageType:type,customType,requestId}) });
-                if (status) status.textContent = `${result.message || 'SMS request processed.'} Successful: ${result.successfulRecipients}; failed: ${result.failedRecipients}; invalid: ${result.invalidRecipients}. Units used: ${result.unitsUsed}. Remaining balance: ${result.balanceUnits}.`;
-                const messageBox = document.getElementById('headteacherSmsMessage');
-                if (messageBox) messageBox.value = '';
-                const count = document.getElementById('headteacherSmsCharCount');
-                if (count) count.textContent = '0 / 1000 characters';
-                await loadHeadteacherSmsPanel();
-            } catch (error) {
-                if (status) status.textContent = error.message || 'SMS could not be sent.';
-                try { await loadHeadteacherSmsPanel(); } catch (_) {}
-            } finally {
-                if (button) { button.disabled = false; button.textContent = 'Send SMS'; }
-            }
+            if (status) status.textContent = 'The sending screen is ready, but the secure bulk-SMS sending endpoint has not yet been connected. No SMS has been sent.';
         }
 
         async function loadTexinSmsAdmin() {
@@ -8596,7 +8590,7 @@ Only continue if the school is authorised to contact these parents.`);
 
         async function superAdminSchoolApi(path, options = {}) {
             const user = firebase.auth().currentUser;
-            if (!user) throw new Error("Your Super Admin session has expired. Sign in again.");
+            if (!user) throw new Error("Your Support Staff session has expired. Sign in again.");
             const token = await user.getIdToken(true);
             const headers = { "Authorization": "Bearer " + token };
             if (options.body) headers["Content-Type"] = "application/json";
@@ -8712,7 +8706,7 @@ Only continue if the school is authorised to contact these parents.`);
                     verifyBtn.disabled = true;
                     try {
                         const user = firebase.auth().currentUser;
-                        if (!user) throw new Error("Your Super Admin session has expired. Sign in again.");
+                        if (!user) throw new Error("Your Support Staff session has expired. Sign in again.");
                         const token = await user.getIdToken(true);
                         const response = await fetch(PAYMENT_SERVER_URL.replace(/\/$/, "") + "/api/schools/" + encodeURIComponent(schoolId), {
                             method: "DELETE",
