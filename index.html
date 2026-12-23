@@ -2862,7 +2862,6 @@ body{
                 <div class="admin-card" onclick="openSuperAdminSection('saTabManuals')"><div class="icon">📖</div><div class="title">MANUALS</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabAnnouncements')"><div class="icon">📢</div><div class="title">UPDATE / ANNOUNCEMENT</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabCommunication')"><div class="icon">💬</div><div class="title">Communication / Messaging</div></div>
-                <div class="admin-card" onclick="openSuperAdminSection('saTabSmsCredits')"><div class="icon">📱</div><div class="title">SMS Credit Management</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabPlatformStats')"><div class="icon">📊</div><div class="title">Super Admin Centre</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabInterventions')"><div class="icon">🛠️</div><div class="title">School Intervention Centre</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabBackups')"><div class="icon">☁️</div><div class="title">Automatic Backups</div></div>
@@ -2889,7 +2888,6 @@ body{
                     <div class="picture-action-icon">📢</div><div class="picture-action-title">UPDATE / ANNOUNCEMENT <span id="saAnnouncementBadge" class="notification-badge" style="display:none;">0</span></div>
                 </div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabCommunication')"><div class="picture-action-icon">💬</div><div class="picture-action-title">Communication / Messaging <span id="saMessagesBadge" class="notification-badge" style="display:none;">0</span></div></div>
-                <div class="picture-action" onclick="openSuperAdminSection('saTabSmsCredits')"><div class="picture-action-icon">📱</div><div class="picture-action-title">SMS Credit Management</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabPlatformStats')"><div class="picture-action-icon">📊</div><div class="picture-action-title">Super Admin Centre</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabInterventions')"><div class="picture-action-icon">🛠️</div><div class="picture-action-title">School Intervention Centre</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabBackups')"><div class="picture-action-icon">☁️</div><div class="picture-action-title">Automatic Backups</div></div>
@@ -3061,30 +3059,6 @@ body{
                             <button type="button" id="saGrant120DaysBtn" class="btn-success" onclick="grantSelectedSchoolSupportActivation()" disabled>Activate 120 Days</button>
                             <p id="saGrant120DaysFeedback" class="msg" style="display:none;text-align:left;" aria-live="polite"></p>
                         </div>
-                    </div>
-
-                    <div id="saTabSmsCredits" class="tab-pane">
-                        <h3>Texin SMS Credit Management</h3>
-                        <p style="color:#64748b;">Buy SMS credits into the central MyRezultz account, then allocate units to individual schools.</p>
-                        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;">
-                            <div style="background:#eef6ff;padding:12px;border-radius:10px;min-width:135px;flex:1;"><small>Texin balance</small><h2 id="texinProviderBalance">—</h2><small>SMS units</small></div>
-                            <div style="background:#f0fdf4;padding:12px;border-radius:10px;min-width:135px;flex:1;"><small>Allocated to schools</small><h2 id="texinAllocatedBalance">—</h2><small>SMS units</small></div>
-                            <div style="background:#fff7ed;padding:12px;border-radius:10px;min-width:135px;flex:1;"><small>Available to allocate</small><h2 id="texinAvailableBalance">—</h2><small>SMS units</small></div>
-                        </div>
-                        <button type="button" class="btn-primary" onclick="loadTexinSmsAdmin()">Refresh Texin Balance</button>
-                        <hr style="margin:18px 0;border:0;border-top:1px solid #e2e8f0;">
-                        <h4>Buy SMS Credits (M-PESA)</h4>
-                        <div class="auth-form-group"><label>Amount (KSh; minimum 50)</label><input id="texinTopupAmount" type="number" min="50" step="1" placeholder="e.g. 500"></div>
-                        <div class="auth-form-group"><label>M-PESA phone number</label><input id="texinTopupPhone" type="tel" inputmode="tel" placeholder="07XXXXXXXX or 2547XXXXXXXX"></div>
-                        <button type="button" class="btn-primary" onclick="startTexinTopup()">Buy SMS Credits</button>
-                        <div id="texinTopupResult" style="margin-top:10px;" aria-live="polite"></div>
-                        <hr style="margin:18px 0;border:0;border-top:1px solid #e2e8f0;">
-                        <h4>Allocate SMS Credits to a School</h4>
-                        <div class="auth-form-group"><label>School</label><select id="texinAllocateSchool"><option value="">Loading schools...</option></select></div>
-                        <div class="auth-form-group"><label>SMS units to allocate</label><input id="texinAllocateUnits" type="number" min="1" step="1" placeholder="e.g. 500"></div>
-                        <button type="button" class="btn-primary" onclick="allocateTexinSms()">Allocate Credits</button>
-                        <div id="texinAllocationResult" style="margin-top:10px;" aria-live="polite"></div>
-                        <div id="texinSchoolWalletTable" style="margin-top:18px;overflow-x:auto;"></div>
                     </div>
 
                     <div id="saTabCommunication" class="tab-pane">
@@ -3296,6 +3270,9 @@ body{
                 <div class="admin-card" onclick="openAdminSection('tabAnalytics')">
                     <div class="icon">📈</div><div class="title">Analytics & Trends</div>
                 </div>
+                <div class="admin-card" onclick="openAdminSection('tabGateway')">
+                    <div class="icon">📱</div><div class="title">Bulk SMS to Parents</div>
+                </div>
                 <div class="admin-card" onclick="openAdminSection('tabExamTypes')">
                     <div class="icon">📝</div><div class="title">Exams Setup</div>
                 </div>
@@ -3483,13 +3460,13 @@ body{
 
                     <div id="tabBulkReg" class="tab-pane">
                         <h3>Bulk Student Registration</h3>
-                        <p style="font-size:13px; color:#64748b; margin-bottom:14px;">Upload a PDF class list. The PDF must contain Admission Number and Student Name headings. Gender is optional; use Male/Female (or M/F). Missing gender is saved blank. Serial Number is optional and columns may appear in any order.</p>
+                        <p style="font-size:13px; color:#64748b; margin-bottom:14px;">Upload a PDF class list. Required columns: Admission Number and Student Name. Optional columns: Gender, Parent/Guardian Phone Number and Serial Number. Phone numbers may be written as 07XXXXXXXX or 2547XXXXXXXX.</p>
                         <div class="auth-form-group" id="bulkPathwayGroup" style="display:none;"><label>Select Pathway</label><select id="bulkPathwaySelect"></select></div>
                         <div class="auth-form-group"><label>Select Class</label><select id="bulkClassSelect"></select></div>
                         <div class="auth-form-group"><label>Select Academic Year</label><select id="bulkYearInput"><option value="">-- Select Academic Year --</option></select></div>
                         <div class="upload-box">
                             <input type="file" id="bulkFileInput" accept="application/pdf,.pdf" />
-                            <p style="font-size:11px; color:#64748b; margin-top:8px;">PDF only. Required: Admission Number and Student Name. Optional: Gender (Male/Female or M/F) and Serial Number. Missing gender is saved blank.</p>
+                            <p style="font-size:11px; color:#64748b; margin-top:8px;">PDF only. Required: Admission Number and Student Name. Optional: Gender (Male/Female or M/F), Parent/Guardian Phone Number and Serial Number. Leave the phone cell blank if unavailable.</p>
                             <button class="btn-primary" style="margin-top:12px; max-width:200px;" onclick="processBulkRegistration()">Upload & Register Class List</button>
                         </div>
                         <div id="bulkRegistrationStatus" style="margin-top:12px;"></div>
@@ -3607,6 +3584,52 @@ body{
                         <div id="analyticsContent" style="margin-top:16px;"></div>
                     </div>
 
+                    <div id="tabGateway" class="tab-pane">
+                        <h3>Bulk SMS to Parents / Guardians</h3>
+                        <p style="color:#64748b;margin:6px 0 16px;">Send school messages to parents using the SMS credits allocated to your school.</p>
+
+                        <div style="background:#eef6ff;border:1px solid #dbeafe;border-radius:12px;padding:16px;margin-bottom:18px;">
+                            <div style="font-size:13px;color:#475569;">Your school's remaining SMS balance</div>
+                            <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                                <strong id="headteacherSmsBalance" style="font-size:30px;color:#12345a;">—</strong>
+                                <span style="font-size:13px;color:#475569;">SMS units remaining</span>
+                            </div>
+                            <div style="font-size:12px;color:#64748b;margin-top:6px;">Allocated: <strong id="headteacherSmsAllocated">—</strong> &nbsp;|&nbsp; Used: <strong id="headteacherSmsUsed">—</strong></div>
+                            <button type="button" class="btn-secondary" style="margin-top:12px;" onclick="loadHeadteacherSmsPanel()">Refresh SMS Balance</button>
+                        </div>
+
+                        <form id="headteacherBulkSmsForm" onsubmit="sendHeadteacherBulkSms(event)">
+                            <div class="auth-form-group">
+                                <label for="headteacherSmsAudience">Select recipients</label>
+                                <select id="headteacherSmsAudience" required>
+                                    <option value="">Loading registered classes...</option>
+                                </select>
+                                <small style="color:#64748b;">Choose all parents or parents/guardians of one registered class.</small>
+                            </div>
+                            <div class="auth-form-group">
+                                <label for="headteacherSmsType">Type of message</label>
+                                <select id="headteacherSmsType" required onchange="toggleHeadteacherSmsCustomType()">
+                                    <option value="">Select message type</option>
+                                    <option value="Results release">Results release</option>
+                                    <option value="Fee balance clearance">Fee balance clearance</option>
+                                    <option value="Parents meeting">Parents meeting</option>
+                                    <option value="School announcement">School announcement</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="auth-form-group" id="headteacherSmsCustomTypeWrap" style="display:none;">
+                                <label for="headteacherSmsCustomType">Specify message type</label>
+                                <input id="headteacherSmsCustomType" type="text" maxlength="80" placeholder="Enter message category">
+                            </div>
+                            <div class="auth-form-group">
+                                <label for="headteacherSmsMessage">Write your message</label>
+                                <textarea id="headteacherSmsMessage" rows="5" maxlength="1000" required placeholder="Type the message to send to selected parents/guardians..."></textarea>
+                                <small id="headteacherSmsCharCount" style="color:#64748b;">0 / 1000 characters</small>
+                            </div>
+                            <button class="btn-primary" id="headteacherSmsSendButton" type="submit">Send SMS</button>
+                            <p id="headteacherSmsSendStatus" class="msg" style="display:block;text-align:left;" aria-live="polite"></p>
+                        </form>
+                    </div>
 <div id="tabExamTypes" class="tab-pane">
                         <h3>Configure Examination Types</h3>
                         <form id="examTypeForm" onsubmit="saveExamType(event)">
@@ -3670,6 +3693,7 @@ body{
                         <form id="studentForm" style="margin-top:12px;" onsubmit="enrollStudent(event)">
                             <div class="auth-form-group"><label>Admission No</label><input type="text" id="sAdm" required></div>
                             <div class="auth-form-group"><label>Full Name</label><input type="text" id="sName" required></div>
+                            <div class="auth-form-group"><label>Parent / Guardian Phone Number (optional)</label><input type="tel" id="sGuardianPhone" inputmode="tel" placeholder="07XXXXXXXX or 2547XXXXXXXX"></div>
                             <div class="auth-form-group"><label>Gender</label><div style="display:flex;gap:22px;align-items:center;"><label style="display:flex;gap:7px;align-items:center;font-weight:normal;"><input type="radio" name="sGender" value="Male"> Male</label><label style="display:flex;gap:7px;align-items:center;font-weight:normal;"><input type="radio" name="sGender" value="Female"> Female</label></div></div>
                             <div class="auth-form-group"><label>Class</label><select id="sClassSelect" required></select></div>
                             <div class="auth-form-group" id="studentPathwayGroup" style="display:none;"><label>Pathway</label><select id="sPathwaySelect"></select></div>
@@ -4573,6 +4597,7 @@ body{
             document.body.style.setProperty('overflow', 'hidden', 'important');
             window.scrollTo(0, 0);
 
+            if (tabId === 'tabGateway') loadHeadteacherSmsPanel();
             if (tabId === 'tabLogo') loadSchoolLogoPreview();
             if (tabId === 'tabPaymentRenewals') {
                 loadCurrentSchoolPaymentFee();
@@ -5115,7 +5140,6 @@ body{
             document.body.style.setProperty('overflow', 'hidden', 'important');
             window.scrollTo(0, 0);
 
-            if (tabId === 'saTabSmsCredits') loadTexinSmsAdmin();
             if (tabId === 'saTabRegisteredSchools') loadRegisteredSchoolsList();
             if (tabId === 'saTabUsers') loadSupportTestingSchools();
             if (tabId === 'saTabVerification') loadVerificationSchoolsList();
@@ -7281,9 +7305,12 @@ body:has(#authView) {
             const term=document.getElementById("sTermSelect").value;
             const year=document.getElementById("sYearSelect").value;
             const gender=document.querySelector('input[name="sGender"]:checked')?.value||"";
+            const guardianPhoneRaw=document.getElementById("sGuardianPhone")?.value.trim()||"";
+            const guardianPhone=guardianPhoneRaw?normalizeMpesaPhone(guardianPhoneRaw):"";
+            if(guardianPhoneRaw&&!isValidMpesaPhone(guardianPhone)){alert("Enter a valid Kenyan parent/guardian phone number, e.g. 0712345678, or leave it blank.");return;}
             if(!adm||!name||!className||(isSeniorSchool()&&!pathway)){alert("Complete the required student details and select a pathway for Senior school.");return;}
             try{
-                const studentRecord={schoolId:currentSchoolId,admissionNo:adm,name,gender,class:className,term,year,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+                const studentRecord={schoolId:currentSchoolId,admissionNo:adm,name,gender,parentGuardianPhone:guardianPhone,class:className,term,year,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
                 if(isSeniorSchool()){
                     const subjectsSnap=await db.collection("subjects").where("schoolId","==",currentSchoolId).get();
                     const subjects=selectedPathwaySubjects(pathway,subjectsSnap.docs);
@@ -8411,6 +8438,93 @@ body:has(#authView) {
                 container.innerHTML = html;
             } catch (e) {
                 container.innerHTML = "<p>Error loading registered schools.</p>";
+            }
+        }
+
+        async function loadHeadteacherSmsPanel() {
+            const balanceEl = document.getElementById('headteacherSmsBalance');
+            const audience = document.getElementById('headteacherSmsAudience');
+            const status = document.getElementById('headteacherSmsSendStatus');
+            if (!balanceEl || !audience) return;
+            balanceEl.textContent = '…';
+            try {
+                const [wallet, classesSnap] = await Promise.all([
+                    communicationApi('/api/sms/school/wallet'),
+                    db.collection('classes').where('schoolId', '==', currentSchoolId).get()
+                ]);
+                balanceEl.textContent = Number(wallet.balanceUnits || 0).toLocaleString();
+                const allocated = document.getElementById('headteacherSmsAllocated');
+                const used = document.getElementById('headteacherSmsUsed');
+                if (allocated) allocated.textContent = Number(wallet.totalAllocated || 0).toLocaleString();
+                if (used) used.textContent = Number(wallet.totalUsed || 0).toLocaleString();
+                const classNames = [...new Set(classesSnap.docs.map(doc => String((doc.data() || {}).name || '').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+                audience.innerHTML = '<option value="">Select recipients</option><option value="__ALL__">All parents / guardians (all registered classes)</option>' + classNames.map(name => `<option value="${esc(name)}">Parents / guardians — ${esc(name)}</option>`).join('');
+                if (!classNames.length) audience.innerHTML = '<option value="">No registered classes found</option>';
+            } catch (error) {
+                balanceEl.textContent = 'Unavailable';
+                if (audience.options.length <= 1) audience.innerHTML = '<option value="">Could not load classes</option>';
+                if (status) status.textContent = error.message || 'Could not load SMS balance or classes.';
+            }
+        }
+
+        function toggleHeadteacherSmsCustomType() {
+            const type = document.getElementById('headteacherSmsType')?.value || '';
+            const wrap = document.getElementById('headteacherSmsCustomTypeWrap');
+            const input = document.getElementById('headteacherSmsCustomType');
+            if (wrap) wrap.style.display = type === 'Other' ? 'block' : 'none';
+            if (input) input.required = type === 'Other';
+        }
+
+        document.addEventListener('input', function(event) {
+            if (event.target && event.target.id === 'headteacherSmsMessage') {
+                const count = document.getElementById('headteacherSmsCharCount');
+                if (count) count.textContent = `${event.target.value.length} / 1000 characters`;
+            }
+        });
+
+        async function sendHeadteacherBulkSms(event) {
+            event.preventDefault();
+            const status = document.getElementById('headteacherSmsSendStatus');
+            const button = document.getElementById('headteacherSmsSendButton');
+            const audience = document.getElementById('headteacherSmsAudience')?.value || '';
+            const type = document.getElementById('headteacherSmsType')?.value || '';
+            const customType = document.getElementById('headteacherSmsCustomType')?.value.trim() || '';
+            const message = document.getElementById('headteacherSmsMessage')?.value.trim() || '';
+            if (!audience || !type || !message || (type === 'Other' && !customType)) {
+                if (status) status.textContent = 'Select recipients and message type, then write your message.';
+                return;
+            }
+            if (message.length > 1000) { if (status) status.textContent = 'Your message cannot exceed 1,000 characters.'; return; }
+            if (button) { button.disabled = true; button.textContent = 'Preparing SMS...'; }
+            if (status) status.textContent = 'Checking parent/guardian contacts and estimated SMS usage...';
+            try {
+                const preview = await communicationApi('/api/sms/school/preview', { method:'POST', body:JSON.stringify({audience,message}) });
+                if (!preview.recipientCount) throw new Error('No valid parent/guardian phone numbers were found for this audience. Add or correct contacts in Registered Data first.');
+                if (Number(preview.balanceUnits || 0) < Number(preview.estimatedUnits || 0)) throw new Error(`Insufficient SMS balance. Estimated use: ${preview.estimatedUnits} units; available: ${preview.balanceUnits} units.`);
+                const audienceLabel = audience === '__ALL__' ? 'all parents/guardians in the school' : `parents/guardians of ${audience}`;
+                const confirmed = confirm(`Send this ${type === 'Other' ? customType : type} message to ${preview.recipientCount} unique parent/guardian phone numbers (${audienceLabel})?
+
+Estimated SMS units: ${preview.estimatedUnits}
+Available balance: ${preview.balanceUnits}
+Contacts missing/invalid: ${preview.missingContacts}
+
+Only continue if the school is authorised to contact these parents.`);
+                if (!confirmed) { if (status) status.textContent = 'Sending cancelled. No SMS was sent.'; return; }
+                if (button) button.textContent = 'Sending SMS...';
+                if (status) status.textContent = 'Submitting the message to Texin. Please do not close this page or press Send again.';
+                const requestId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `sms_${Date.now()}_${Math.random().toString(36).slice(2,10)}`;
+                const result = await communicationApi('/api/sms/school/send', { method:'POST', body:JSON.stringify({audience,message,messageType:type,customType,requestId}) });
+                if (status) status.textContent = `${result.message || 'SMS request processed.'} Successful: ${result.successfulRecipients}; failed: ${result.failedRecipients}; invalid: ${result.invalidRecipients}. Units used: ${result.unitsUsed}. Remaining balance: ${result.balanceUnits}.`;
+                const messageBox = document.getElementById('headteacherSmsMessage');
+                if (messageBox) messageBox.value = '';
+                const count = document.getElementById('headteacherSmsCharCount');
+                if (count) count.textContent = '0 / 1000 characters';
+                await loadHeadteacherSmsPanel();
+            } catch (error) {
+                if (status) status.textContent = error.message || 'SMS could not be sent.';
+                try { await loadHeadteacherSmsPanel(); } catch (_) {}
+            } finally {
+                if (button) { button.disabled = false; button.textContent = 'Send SMS'; }
             }
         }
 
@@ -9797,9 +9911,9 @@ body:has(#authView) {
                                 .sort((a,b)=>String(a.d.name||'').localeCompare(String(b.d.name||'')));
                             if(!rows.length)return;
                             if(isSeniorSchool())html+=`<h4 style="margin:10px 0 6px;">${esc(path)}</h4>`;
-                            html+=`<table><thead><tr><th>Name</th><th>ADM</th><th>Gender</th><th>Class</th>${isSeniorSchool()?'<th>Pathway</th>':''}<th>Year</th><th>Action</th></tr></thead><tbody>`;
+                            html+=`<table><thead><tr><th>Name</th><th>ADM</th><th>Gender</th><th>Parent / Guardian Phone</th><th>Class</th>${isSeniorSchool()?'<th>Pathway</th>':''}<th>Year</th><th>Action</th></tr></thead><tbody>`;
                             rows.forEach(x=>{
-                                html+=`<tr><td>${esc(x.d.name||'')}</td><td>${esc(x.d.admissionNo||'')}</td><td>${esc(x.d.gender||'')}</td><td>${esc(x.d.class||'')}</td>${isSeniorSchool()?`<td>${esc(x.d.pathway||'')}</td>`:''}<td>${esc(x.d.year||'')}</td><td><button class="btn-secondary" onclick="editStudentRecord('${x.id}')">Edit</button> <button class="btn-danger" onclick="deleteCollectionRecord('students','${x.id}')">Delete</button></td></tr>`;
+                                html+=`<tr><td>${esc(x.d.name||'')}</td><td>${esc(x.d.admissionNo||'')}</td><td>${esc(x.d.gender||'')}</td><td>${esc(x.d.parentGuardianPhone||'—')}</td><td>${esc(x.d.class||'')}</td>${isSeniorSchool()?`<td>${esc(x.d.pathway||'')}</td>`:''}<td>${esc(x.d.year||'')}</td><td><button class="btn-secondary" onclick="editStudentRecord('${x.id}')">Edit</button> <button class="btn-danger" onclick="deleteCollectionRecord('students','${x.id}')">Delete</button></td></tr>`;
                             });
                             html+='</tbody></table>';
                         });
@@ -9855,7 +9969,7 @@ body:has(#authView) {
         async function editGenericRecord(type,id){const ref=db.collection(type).doc(id),snap=await ref.get();if(!snap.exists)return;const d=snap.data()||{};const label=d.title||d.fileName||d.name||d.className||'Record';const value=prompt('Edit record title/name:',label);if(value===null)return;const field=d.title!==undefined?'title':(d.fileName!==undefined?'fileName':(d.name!==undefined?'name':'title'));try{await ref.update({[field]:value.trim()});alert('Record updated successfully.');await loadRegisteredCollection(type);}catch(e){alert('Edit failed: '+e.message);}}
         async function editTeacherRecord(uid){const ref=db.collection('users').doc(uid);const snap=await ref.get();if(!snap.exists)return;const d=snap.data()||{};const name=prompt('Edit teacher name:',d.name||'');if(name===null)return;const email=prompt('Edit teacher email:',d.email||'');if(email===null)return;try{await ref.update({name:name.trim(),email:email.trim().toLowerCase()});alert('Teacher updated successfully.');await loadRegisteredCollection('teachers');populateAllDropdowns();}catch(e){alert('Error updating teacher: '+e.message);}}
         async function deleteTeacherRecord(uid){if(!confirm('Delete this teacher record?'))return;try{await db.collection('users').doc(uid).delete();alert('Teacher record deleted successfully.');await loadRegisteredCollection('teachers');populateAllDropdowns();}catch(e){alert('Error deleting teacher: '+e.message);}}
-        async function editStudentRecord(id){const ref=db.collection('students').doc(id),snap=await ref.get();if(!snap.exists)return;const d=snap.data()||{};const name=prompt('Edit student name:',d.name||'');if(name===null)return;const adm=prompt('Edit admission number:',d.admissionNo||'');if(adm===null)return;const genderInput=prompt('Edit gender (Male, Female, or leave blank):',d.gender||'');if(genderInput===null)return;const normalizedGender=genderInput.trim().toLowerCase();if(normalizedGender&&!['male','female','m','f'].includes(normalizedGender)){alert('Enter Male, Female, or leave blank.');return;}const updates={name:name.trim(),admissionNo:adm.trim(),gender:normalizedGender?((normalizedGender==='m'||normalizedGender==='male')?'Male':'Female'):''};if(isSeniorSchool()){const path=prompt('Edit pathway (STEM, Social Sciences, Arts and Sports Science):',d.pathway||'');if(path===null)return;if(!SENIOR_PATHWAYS.includes(path)){alert('Choose one of the listed pathways exactly.');return;}const ss=await db.collection('subjects').where('schoolId','==',currentSchoolId).get();updates.pathway=path;updates.subjects=selectedPathwaySubjects(path,ss.docs);}try{await ref.update(updates);alert('Student updated successfully.');await loadRegisteredCollection('students');}catch(e){alert('Error updating student: '+e.message);}}
+        async function editStudentRecord(id){const ref=db.collection('students').doc(id),snap=await ref.get();if(!snap.exists)return;const d=snap.data()||{};const name=prompt('Edit student name:',d.name||'');if(name===null)return;const adm=prompt('Edit admission number:',d.admissionNo||'');if(adm===null)return;const genderInput=prompt('Edit gender (Male, Female, or leave blank):',d.gender||'');if(genderInput===null)return;const normalizedGender=genderInput.trim().toLowerCase();if(normalizedGender&&!['male','female','m','f'].includes(normalizedGender)){alert('Enter Male, Female, or leave blank.');return;}const guardianRaw=prompt('Parent/Guardian phone number (07XXXXXXXX or 2547XXXXXXXX; leave blank if unavailable):',d.parentGuardianPhone||'');if(guardianRaw===null)return;const guardianPhone=guardianRaw.trim()?normalizeMpesaPhone(guardianRaw):'';if(guardianRaw.trim()&&!isValidMpesaPhone(guardianPhone)){alert('Enter a valid Kenyan phone number or leave blank.');return;}const updates={name:name.trim(),admissionNo:adm.trim(),gender:normalizedGender?((normalizedGender==='m'||normalizedGender==='male')?'Male':'Female'):'',parentGuardianPhone:guardianPhone};if(isSeniorSchool()){const path=prompt('Edit pathway (STEM, Social Sciences, Arts and Sports Science):',d.pathway||'');if(path===null)return;if(!SENIOR_PATHWAYS.includes(path)){alert('Choose one of the listed pathways exactly.');return;}const ss=await db.collection('subjects').where('schoolId','==',currentSchoolId).get();updates.pathway=path;updates.subjects=selectedPathwaySubjects(path,ss.docs);}try{await ref.update(updates);alert('Student updated successfully.');await loadRegisteredCollection('students');}catch(e){alert('Error updating student: '+e.message);}}
         async function editSubjectRecord(id){const ref=db.collection('subjects').doc(id),snap=await ref.get();if(!snap.exists)return;const d=snap.data()||{};const name=prompt('Edit subject name:',d.name||'');if(name===null)return;const updates={name:name.trim()};if(isSeniorSchool()){const path=prompt('Edit pathway (STEM, Social Sciences, Arts and Sports Science):',d.pathway||'');if(path===null)return;if(!SENIOR_PATHWAYS.includes(path)){alert('Choose one of the listed pathways exactly.');return;}updates.pathway=path;}try{await ref.update(updates);alert('Subject updated successfully.');await loadRegisteredCollection('subjects');}catch(e){alert('Error updating subject: '+e.message);}}
         async function editAllocationRecord(id){const ref=db.collection('allocations').doc(id),snap=await ref.get();if(!snap.exists)return;const d=snap.data()||{};const sub=prompt('Edit allocated subject:',d.subjectName||d.subject||'');if(sub===null)return;try{await ref.update({subjectName:sub.trim()});alert('Allocation updated successfully.');await loadRegisteredCollection('allocations');}catch(e){alert('Error updating allocation: '+e.message);}}
 
@@ -9882,7 +9996,9 @@ body:has(#authView) {
             const findAnchor = (kind) => {
                 const patterns = kind === 'admission'
                     ? [/admission(?:number|no)?/, /adm(?:ission)?(?:number|no)/]
-                    : [/(?:student)?name/, /fullname/, /learnername/];
+                    : kind === 'phone'
+                        ? [/(?:parent)?guardian(?:phonenumber|number|mobile|contact)/, /parent(?:phonenumber|number|mobile|contact)/, /phonenumber/, /mobilenumber/, /contactnumber/]
+                        : [/(?:student)?name/, /fullname/, /learnername/];
                 for (const pattern of patterns) {
                     const match = compact.match(pattern);
                     if (match) {
@@ -9894,7 +10010,9 @@ body:has(#authView) {
                             const t = normalizePdfHeader(c.text);
                             return kind === 'admission'
                                 ? /admission|^adm$|admno|admnumber/.test(t)
-                                : /name|fullname|learner/.test(t);
+                                : kind === 'phone'
+                                    ? /parent|guardian|phone|mobile|contact|telephone/.test(t)
+                                    : /name|fullname|learner/.test(t);
                         });
                         if (partial) return partial.x;
                     }
@@ -9903,7 +10021,8 @@ body:has(#authView) {
             };
             const genderCell = sorted.find(c => /^(gender|sex)$/.test(normalizePdfHeader(c.text))) ||
                 sorted.find(c => /^(gender|sex)$/.test(normalizePdfHeader(combined)) && /gender|sex/i.test(c.text));
-            return { admissionX: findAnchor('admission'), nameX: findAnchor('name'), genderX: genderCell ? genderCell.x : null, combined };
+            const phoneCell = sorted.find(c => /^(parentguardian)?(phonenumber|number|mobile|mobilenumber|contactnumber|telephone)$/.test(normalizePdfHeader(c.text))) || sorted.find(c => /parentguardian.*(phone|number|mobile|contact)|guardian.*(phone|number|mobile|contact)/.test(normalizePdfHeader(c.text)));
+            return { admissionX: findAnchor('admission'), nameX: findAnchor('name'), genderX: genderCell ? genderCell.x : null, phoneX: phoneCell ? phoneCell.x : findAnchor('phone'), combined };
         }
 
         async function extractStudentsFromPdf(file) {
@@ -9935,6 +10054,7 @@ body:has(#authView) {
                 let admissionX = null;
                 let nameX = null;
                 let genderX = null;
+                let phoneX = null;
                 for (let i = 0; i < rows.length; i++) {
                     const candidates = [rows[i]];
                     if (rows[i + 1]) candidates.push({ y: rows[i + 1].y, cells: [...rows[i].cells, ...rows[i + 1].cells] });
@@ -9945,6 +10065,7 @@ body:has(#authView) {
                             admissionX = found.admissionX;
                             nameX = found.nameX;
                             genderX = found.genderX;
+                            phoneX = found.phoneX;
                             break;
                         }
                     }
@@ -9963,22 +10084,26 @@ body:has(#authView) {
                     let admissionNo = '';
                     let name = '';
                     let gender = '';
+                    let guardianPhone = '';
 
                     if (headerIndex >= 0) {
                         // Match each PDF cell to the nearest recognised column heading.
-                        const admissionParts = [], nameParts = [], genderParts = [];
+                        const admissionParts = [], nameParts = [], genderParts = [], phoneParts = [];
                         for (const cell of cells) {
                             const distances = [{key:'admission',x:admissionX},{key:'name',x:nameX}];
                             if (genderX !== null) distances.push({key:'gender',x:genderX});
+                            if (phoneX !== null) distances.push({key:'phone',x:phoneX});
                             distances.sort((a,b)=>Math.abs(cell.x-a.x)-Math.abs(cell.x-b.x));
                             const target=distances[0].key;
                             if(target==='admission') admissionParts.push(cell.text);
                             else if(target==='gender') genderParts.push(cell.text);
+                            else if(target==='phone') phoneParts.push(cell.text);
                             else nameParts.push(cell.text);
                         }
                         admissionNo = admissionParts.join(' ').trim();
                         name = nameParts.join(' ').trim();
                         gender = genderParts.join(' ').trim();
+                        guardianPhone = phoneParts.join('').replace(/[^0-9+]/g,'');
                     }
                     gender = /^(m|male)$/i.test(gender) ? 'Male' : (/^(f|female)$/i.test(gender) ? 'Female' : '');
 
@@ -9997,7 +10122,8 @@ body:has(#authView) {
                     name = String(name || '').replace(/\s+/g, ' ').replace(/^[,;:]+|[,;:]+$/g, '').trim();
                     if (!admissionNo || !/^[A-Za-z0-9][A-Za-z0-9\/-]*$/.test(admissionNo)) continue;
                     if (name.length < 2 || /^\d+$/.test(name) || /^(admission|student|serial)( number| no)?$/i.test(name)) continue;
-                    records.push({ admissionNo, name, gender });
+                    if(guardianPhone){const normalizedPhone=normalizeMpesaPhone(guardianPhone);if(!isValidMpesaPhone(normalizedPhone))throw new Error('Invalid Parent/Guardian phone number for admission number '+admissionNo+'. Use 07XXXXXXXX or 2547XXXXXXXX.');guardianPhone=normalizedPhone;}
+                    records.push({ admissionNo, name, gender, guardianPhone });
                 }
             }
 
@@ -10040,7 +10166,8 @@ body:has(#authView) {
                 for(const row of rows){
                     if(existing.has(row.admissionNo.toLowerCase())){skipped++;continue;}
                     const ref=db.collection('students').doc();
-                    const record={schoolId:currentSchoolId,admissionNo:row.admissionNo,name:row.name,gender:row.gender||'',class:className,year:String(year),term:'Term 1',createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+                    const guardianPhone=row.guardianPhone?normalizeMpesaPhone(row.guardianPhone):'';
+                    const record={schoolId:currentSchoolId,admissionNo:row.admissionNo,name:row.name,gender:row.gender||'',parentGuardianPhone:guardianPhone,class:className,year:String(year),term:'Term 1',createdAt:firebase.firestore.FieldValue.serverTimestamp()};
                     if(isSeniorSchool()){record.pathway=pathway;record.subjects=subjects;}
                     batch.set(ref,record);batchCount++;added++;
                     if(batchCount===450){await batch.commit();batch=db.batch();batchCount=0;}
