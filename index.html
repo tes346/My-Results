@@ -2862,6 +2862,7 @@ body{
                 <div class="admin-card" onclick="openSuperAdminSection('saTabManuals')"><div class="icon">📖</div><div class="title">MANUALS</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabAnnouncements')"><div class="icon">📢</div><div class="title">UPDATE / ANNOUNCEMENT</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabCommunication')"><div class="icon">💬</div><div class="title">Communication / Messaging</div></div>
+                <div class="admin-card" onclick="openSuperAdminSection('saTabSmsCredits')"><div class="icon">📱</div><div class="title">SMS Credit Management</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabPlatformStats')"><div class="icon">📊</div><div class="title">Super Admin Centre</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabInterventions')"><div class="icon">🛠️</div><div class="title">School Intervention Centre</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabBackups')"><div class="icon">☁️</div><div class="title">Automatic Backups</div></div>
@@ -2888,6 +2889,7 @@ body{
                     <div class="picture-action-icon">📢</div><div class="picture-action-title">UPDATE / ANNOUNCEMENT <span id="saAnnouncementBadge" class="notification-badge" style="display:none;">0</span></div>
                 </div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabCommunication')"><div class="picture-action-icon">💬</div><div class="picture-action-title">Communication / Messaging <span id="saMessagesBadge" class="notification-badge" style="display:none;">0</span></div></div>
+                <div class="picture-action" onclick="openSuperAdminSection('saTabSmsCredits')"><div class="picture-action-icon">📱</div><div class="picture-action-title">SMS Credit Management</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabPlatformStats')"><div class="picture-action-icon">📊</div><div class="picture-action-title">Super Admin Centre</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabInterventions')"><div class="picture-action-icon">🛠️</div><div class="picture-action-title">School Intervention Centre</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabBackups')"><div class="picture-action-icon">☁️</div><div class="picture-action-title">Automatic Backups</div></div>
@@ -3059,6 +3061,30 @@ body{
                             <button type="button" id="saGrant120DaysBtn" class="btn-success" onclick="grantSelectedSchoolSupportActivation()" disabled>Activate 120 Days</button>
                             <p id="saGrant120DaysFeedback" class="msg" style="display:none;text-align:left;" aria-live="polite"></p>
                         </div>
+                    </div>
+
+                    <div id="saTabSmsCredits" class="tab-pane">
+                        <h3>Texin SMS Credit Management</h3>
+                        <p style="color:#64748b;">Buy SMS credits into the central MyRezultz account, then allocate units to individual schools.</p>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;">
+                            <div style="background:#eef6ff;padding:12px;border-radius:10px;min-width:135px;flex:1;"><small>Texin balance</small><h2 id="texinProviderBalance">—</h2><small>SMS units</small></div>
+                            <div style="background:#f0fdf4;padding:12px;border-radius:10px;min-width:135px;flex:1;"><small>Allocated to schools</small><h2 id="texinAllocatedBalance">—</h2><small>SMS units</small></div>
+                            <div style="background:#fff7ed;padding:12px;border-radius:10px;min-width:135px;flex:1;"><small>Available to allocate</small><h2 id="texinAvailableBalance">—</h2><small>SMS units</small></div>
+                        </div>
+                        <button type="button" class="btn-primary" onclick="loadTexinSmsAdmin()">Refresh Texin Balance</button>
+                        <hr style="margin:18px 0;border:0;border-top:1px solid #e2e8f0;">
+                        <h4>Buy SMS Credits (M-PESA)</h4>
+                        <div class="auth-form-group"><label>Amount (KSh; minimum 50)</label><input id="texinTopupAmount" type="number" min="50" step="1" placeholder="e.g. 500"></div>
+                        <div class="auth-form-group"><label>M-PESA phone number</label><input id="texinTopupPhone" type="tel" inputmode="tel" placeholder="07XXXXXXXX or 2547XXXXXXXX"></div>
+                        <button type="button" class="btn-primary" onclick="startTexinTopup()">Buy SMS Credits</button>
+                        <div id="texinTopupResult" style="margin-top:10px;" aria-live="polite"></div>
+                        <hr style="margin:18px 0;border:0;border-top:1px solid #e2e8f0;">
+                        <h4>Allocate SMS Credits to a School</h4>
+                        <div class="auth-form-group"><label>School</label><select id="texinAllocateSchool"><option value="">Loading schools...</option></select></div>
+                        <div class="auth-form-group"><label>SMS units to allocate</label><input id="texinAllocateUnits" type="number" min="1" step="1" placeholder="e.g. 500"></div>
+                        <button type="button" class="btn-primary" onclick="allocateTexinSms()">Allocate Credits</button>
+                        <div id="texinAllocationResult" style="margin-top:10px;" aria-live="polite"></div>
+                        <div id="texinSchoolWalletTable" style="margin-top:18px;overflow-x:auto;"></div>
                     </div>
 
                     <div id="saTabCommunication" class="tab-pane">
@@ -3269,9 +3295,6 @@ body{
                 </div>
                 <div class="admin-card" onclick="openAdminSection('tabAnalytics')">
                     <div class="icon">📈</div><div class="title">Analytics & Trends</div>
-                </div>
-                <div class="admin-card" onclick="openAdminSection('tabGateway')">
-                    <div class="icon">📱</div><div class="title">SMS / Email Gateway</div>
                 </div>
                 <div class="admin-card" onclick="openAdminSection('tabExamTypes')">
                     <div class="icon">📝</div><div class="title">Exams Setup</div>
@@ -3584,23 +3607,6 @@ body{
                         <div id="analyticsContent" style="margin-top:16px;"></div>
                     </div>
 
-                    <div id="tabGateway" class="tab-pane">
-                        <h3>SMS & Email Gateway Integration</h3>
-                        <form id="gatewayForm">
-                            <div class="auth-form-group">
-                                <label>Notification Type</label>
-                                <select id="gatewayType">
-                                    <option value="results">Terminal Results Summary</option>
-                                    <option value="fees">Fee Statements Alert</option>
-                                </select>
-                            </div>
-                            <div class="auth-form-group">
-                                <label>Message Content</label>
-                                <textarea id="gatewayMessage" rows="4" placeholder="Type message body..." required></textarea>
-                            </div>
-                            <button type="submit" class="btn-primary">Dispatch Broadcast</button>
-                        </form>
-                    </div>
 <div id="tabExamTypes" class="tab-pane">
                         <h3>Configure Examination Types</h3>
                         <form id="examTypeForm" onsubmit="saveExamType(event)">
@@ -5109,6 +5115,7 @@ body{
             document.body.style.setProperty('overflow', 'hidden', 'important');
             window.scrollTo(0, 0);
 
+            if (tabId === 'saTabSmsCredits') loadTexinSmsAdmin();
             if (tabId === 'saTabRegisteredSchools') loadRegisteredSchoolsList();
             if (tabId === 'saTabUsers') loadSupportTestingSchools();
             if (tabId === 'saTabVerification') loadVerificationSchoolsList();
@@ -8405,6 +8412,72 @@ body:has(#authView) {
             } catch (e) {
                 container.innerHTML = "<p>Error loading registered schools.</p>";
             }
+        }
+
+        async function loadTexinSmsAdmin() {
+            const provider = document.getElementById('texinProviderBalance');
+            if (!provider) return;
+            provider.textContent = '…';
+            try {
+                const [balance, schoolData] = await Promise.all([
+                    superAdminSchoolApi('/api/sms/admin/balance'),
+                    superAdminSchoolApi('/api/sms/admin/schools')
+                ]);
+                provider.textContent = Number(balance.providerUnits || 0).toLocaleString();
+                document.getElementById('texinAllocatedBalance').textContent = Number(balance.allocatedUnits || 0).toLocaleString();
+                document.getElementById('texinAvailableBalance').textContent = Number(balance.availableUnits || 0).toLocaleString();
+                const select = document.getElementById('texinAllocateSchool');
+                const schools = Array.isArray(schoolData.schools) ? schoolData.schools : [];
+                if (select) select.innerHTML = '<option value="">Select school</option>' + schools.map(x => `<option value="${esc(x.id)}">${esc(x.name)} — ${Number(x.balanceUnits || 0).toLocaleString()} units</option>`).join('');
+                const table = document.getElementById('texinSchoolWalletTable');
+                if (table) table.innerHTML = schools.length ? '<h4>School SMS Wallets</h4><table style="width:100%;border-collapse:collapse;"><thead><tr><th style="text-align:left;padding:8px;">School</th><th>Balance</th><th>Allocated</th><th>Used</th></tr></thead><tbody>' + schools.map(x => `<tr><td style="padding:8px;">${esc(x.name)}</td><td style="text-align:center;">${Number(x.balanceUnits || 0).toLocaleString()}</td><td style="text-align:center;">${Number(x.totalAllocated || 0).toLocaleString()}</td><td style="text-align:center;">${Number(x.totalUsed || 0).toLocaleString()}</td></tr>`).join('') + '</tbody></table>' : '<p>No registered schools found.</p>';
+            } catch (error) {
+                provider.textContent = 'Unavailable';
+                const result = document.getElementById('texinTopupResult');
+                if (result) result.innerHTML = `<p style="color:#b91c1c;">${esc(error.message || 'Could not load Texin data.')}</p>`;
+            }
+        }
+
+        async function startTexinTopup() {
+            const resultBox = document.getElementById('texinTopupResult');
+            const amount = Number(document.getElementById('texinTopupAmount')?.value);
+            const phone = String(document.getElementById('texinTopupPhone')?.value || '').trim();
+            if (!Number.isInteger(amount) || amount < 50 || !phone) { resultBox.textContent = 'Enter an amount of at least KSh 50 and a valid M-PESA phone number.'; return; }
+            if (!confirm(`Initiate a Texin M-PESA payment request for KSh ${amount} to ${phone}? An authorised account holder must approve it on the phone.`)) return;
+            resultBox.textContent = 'Initiating payment request…';
+            try {
+                const data = await superAdminSchoolApi('/api/sms/admin/topup', { method:'POST', body:JSON.stringify({ amount, phone }) });
+                window.texinPendingTopupRef = data.transactionRef;
+                resultBox.innerHTML = `<p style="color:#166534;">${esc(data.message || 'Payment prompt initiated.')}</p><p>Reference: <strong>${esc(data.transactionRef)}</strong></p><p>After approving the M-PESA prompt, tap below to verify payment.</p><button type="button" class="btn-primary" onclick="checkTexinTopupStatus()">Check Payment Status</button>`;
+            } catch (error) { resultBox.innerHTML = `<p style="color:#b91c1c;">${esc(error.message || 'Could not initiate payment.')}</p>`; }
+        }
+
+        async function checkTexinTopupStatus() {
+            const resultBox = document.getElementById('texinTopupResult');
+            const transactionRef = window.texinPendingTopupRef;
+            if (!transactionRef) { resultBox.textContent = 'No pending top-up reference found. Start a new top-up.'; return; }
+            resultBox.textContent = 'Checking Texin payment status…';
+            try {
+                const data = await superAdminSchoolApi('/api/sms/admin/topup-status', { method:'POST', body:JSON.stringify({ transactionRef }) });
+                resultBox.textContent = data.message || `Payment status: ${data.status}`;
+                if (data.status === 'completed') { window.texinPendingTopupRef = ''; await loadTexinSmsAdmin(); }
+            } catch (error) { resultBox.textContent = error.message || 'Could not verify payment.'; }
+        }
+
+        async function allocateTexinSms() {
+            const resultBox = document.getElementById('texinAllocationResult');
+            const schoolId = document.getElementById('texinAllocateSchool')?.value || '';
+            const units = Number(document.getElementById('texinAllocateUnits')?.value);
+            if (!schoolId || !Number.isInteger(units) || units < 1) { resultBox.textContent = 'Select a school and enter a positive whole number of units.'; return; }
+            const schoolName = document.getElementById('texinAllocateSchool')?.selectedOptions?.[0]?.textContent || 'the selected school';
+            if (!confirm(`Allocate ${units} SMS units to ${schoolName}?`)) return;
+            resultBox.textContent = 'Allocating credits…';
+            try {
+                const data = await superAdminSchoolApi('/api/sms/admin/allocate', { method:'POST', body:JSON.stringify({ schoolId, units }) });
+                resultBox.textContent = data.message || 'Credits allocated.';
+                document.getElementById('texinAllocateUnits').value = '';
+                await loadTexinSmsAdmin();
+            } catch (error) { resultBox.textContent = error.message || 'Could not allocate credits.'; }
         }
 
         async function superAdminSchoolApi(path, options = {}) {
