@@ -5177,6 +5177,8 @@ body{
             if (tabId === 'saTabManuals') loadManuals('superAdminManualsContainer');
             if (tabId === 'saTabAnnouncements') loadAnnouncements('superAdminAnnouncementsContainer', true);
             if (tabId === 'saTabCommunication') loadSuperAdminConversations();
+            // Load Texin balance and registered school wallets automatically whenever SMS Management opens.
+            if (tabId === 'saTabSmsCredits') loadTexinSmsAdmin();
         }
 
         function closeSuperAdminSection() {
