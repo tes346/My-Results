@@ -8283,7 +8283,7 @@ body:has(#authView) {
                 if (oldLogoPublicId || oldLogoUrl) { try { await deleteCloudinaryAsset({ publicId: oldLogoPublicId, secureUrl: oldLogoUrl, resourceType: "image" }); } catch (cleanupError) { console.warn("Old school logo cleanup failed:", cleanupError.message); } }
                 const logoImg = document.getElementById("adminLogoDisplay");
                 if (logoImg) {
-                    logoImg.src = logoUrl;
+                    logoImg.src = uploaded.secureUrl;
                     logoImg.style.display = "block";
                 }
                 await loadSchoolLogoPreview();
