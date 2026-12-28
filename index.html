@@ -2961,15 +2961,16 @@ body{
 
                     <div id="saTabBackups" class="tab-pane">
                         <h3>MyRezultz Automatic Backups</h3>
-                        <p style="color:#64748b;margin:8px 0 16px;">Connect the dedicated backup Gmail account, then create and review database backups in the selected Google Drive folder.</p>
+                        <p style="color:#64748b;margin:8px 0 16px;">Daily automatic backups are uploaded to the connected Google Drive. Support Staff can also create an extra manual backup at any time.</p>
                         <div style="padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;margin-bottom:14px;">
                             <strong>Google Drive connection:</strong>
                             <p id="saBackupConnectionStatus" style="margin:8px 0;color:#64748b;">Checking connection...</p>
                             <button type="button" class="btn-primary" onclick="connectMyRezultzGoogleDrive()">Connect Google Account</button>
                             <button type="button" class="btn-secondary" onclick="loadMyRezultzBackupStatus()">Refresh Status</button>
                         </div>
+                        <div id="saAutomaticBackupStatus" role="status" style="padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;margin-bottom:14px;">Automatic daily backup status: checking...</div>
                         <div style="padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;">
-                            <p style="font-size:13px;color:#64748b;">A manual backup includes Firestore records, Firebase Authentication account metadata, and Cloudinary asset references. It does not copy Cloudinary media files or export account passwords.</p>
+                            <p style="font-size:13px;color:#64748b;">Each backup includes Firestore records, Firebase Authentication account metadata, and Cloudinary asset references. It does not copy Cloudinary media files or export account passwords. Previous backup files are kept in Google Drive.</p>
                             <button type="button" class="btn-primary" onclick="createMyRezultzBackup()">Create Backup Now</button>
                             <button type="button" class="btn-secondary" onclick="loadMyRezultzBackupHistory()">Refresh Backup History</button>
                             <div id="saBackupFeedback" role="status" style="margin-top:12px;"></div>
@@ -5349,6 +5350,24 @@ body{
                 const data = await communicationApi('/api/backups/google/status');
                 if (box) box.textContent = data.connected ? `Connected${data.connectedAt ? ' since ' + new Date(data.connectedAt).toLocaleString() : ''}.` : 'Not connected. Use Connect Google Account.';
             } catch (error) { if (box) box.textContent = error.message; }
+            await loadMyRezultzAutomaticBackupStatus();
+        }
+        async function loadMyRezultzAutomaticBackupStatus() {
+            const box = document.getElementById('saAutomaticBackupStatus');
+            if (!box) return;
+            box.textContent = 'Checking automatic backup schedule...';
+            try {
+                const data = await communicationApi('/api/backups/automatic/status');
+                if (data.status === 'success') {
+                    box.textContent = `Daily backup: last successful upload ${data.lastSuccessfulAt ? new Date(data.lastSuccessfulAt).toLocaleString() : 'date unavailable'}. File: ${data.lastBackupName || 'available in backup history'}.`;
+                } else if (data.status === 'failed') {
+                    box.textContent = `Daily backup failed${data.lastFailedAt ? ' on ' + new Date(data.lastFailedAt).toLocaleString() : ''}: ${data.lastError || 'Check the Render logs.'}`;
+                } else if (data.status === 'running') {
+                    box.textContent = 'Daily backup is currently running.';
+                } else {
+                    box.textContent = 'Daily automatic backup has not completed yet. Check the Render Cron Job setup and run history.';
+                }
+            } catch (error) { box.textContent = `Could not check automatic backup status: ${error.message}`; }
         }
         async function connectMyRezultzGoogleDrive() {
             const box = document.getElementById('saBackupFeedback');
