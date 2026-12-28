@@ -2865,6 +2865,8 @@ body{
                 <div class="admin-card" onclick="openSuperAdminSection('saTabCommunication')"><div class="icon">💬</div><div class="title">Communication / Messaging</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabPlatformStats')"><div class="icon">📊</div><div class="title">Support Staff Centre</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabInterventions')"><div class="icon">🛠️</div><div class="title">School Intervention Centre</div></div>
+                <div class="admin-card" onclick="openSuperAdminSection('saTabSystemHealth')"><div class="icon">🩺</div><div class="title">System Health Monitor</div></div>
+                <div class="admin-card" onclick="openSuperAdminSection('saTabCriticalAlerts')"><div class="icon">🚨</div><div class="title">Critical Alerts</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabBackups')"><div class="icon">☁️</div><div class="title">Automatic Backups</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabSecurityAudit')"><div class="icon">🛡️</div><div class="title">Security & Audit Centre</div></div>
                 <div class="admin-card" onclick="openSuperAdminSection('saTabMaintenance')"><div class="icon">🚧</div><div class="title">Maintenance Mode</div></div>
@@ -2892,6 +2894,8 @@ body{
                 <div class="picture-action" onclick="openSuperAdminSection('saTabCommunication')"><div class="picture-action-icon">💬</div><div class="picture-action-title">Communication / Messaging <span id="saMessagesBadge" class="notification-badge" style="display:none;">0</span></div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabPlatformStats')"><div class="picture-action-icon">📊</div><div class="picture-action-title">Support Staff Centre</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabInterventions')"><div class="picture-action-icon">🛠️</div><div class="picture-action-title">School Intervention Centre</div></div>
+                <div class="picture-action" onclick="openSuperAdminSection('saTabSystemHealth')"><div class="picture-action-icon">🩺</div><div class="picture-action-title">System Health Monitor</div></div>
+                <div class="picture-action" onclick="openSuperAdminSection('saTabCriticalAlerts')"><div class="picture-action-icon">🚨</div><div class="picture-action-title">Critical Alerts</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabBackups')"><div class="picture-action-icon">☁️</div><div class="picture-action-title">Automatic Backups</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabSecurityAudit')"><div class="picture-action-icon">🛡️</div><div class="picture-action-title">Security & Audit Centre</div></div>
                 <div class="picture-action" onclick="openSuperAdminSection('saTabMaintenance')"><div class="picture-action-icon">🚧</div><div class="picture-action-title">Maintenance Mode</div></div>
@@ -2957,6 +2961,21 @@ body{
                         <h3>School Intervention Centre</h3>
                         <p style="color:#64748b;margin:8px 0 16px;">Review requests, investigate reported problems, record diagnosis and resolution, and request Headteacher confirmation.</p>
                         <div id="saInterventionCasesContainer" class="table-responsive">Loading intervention cases...</div>
+                    </div>
+
+                    <div id="saTabSystemHealth" class="tab-pane">
+                        <h3>System Health Monitor</h3>
+                        <p style="color:#64748b;margin:8px 0 16px;">Read-only checks of MyRezultz services. Some payment and SMS checks confirm configuration or gateway response; they do not make a payment or send a message.</p>
+                        <div id="saSystemHealthResults" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0;"><p>Checking system services...</p></div>
+                        <p id="saSystemHealthCheckedAt" style="font-size:12px;color:#64748b;"></p>
+                        <button type="button" class="btn-primary" onclick="loadSupportSystemHealth()">Check Again</button>
+                    </div>
+                    <div id="saTabCriticalAlerts" class="tab-pane">
+                        <h3>Critical Alerts</h3>
+                        <p style="color:#64748b;margin:8px 0 16px;">Recent failed system operations and backup problems requiring attention. This panel does not change system data.</p>
+                        <div id="saCriticalAlertsResults" style="padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;">Loading alerts...</div>
+                        <p id="saCriticalAlertsCheckedAt" style="font-size:12px;color:#64748b;"></p>
+                        <button type="button" class="btn-primary" onclick="loadSupportCriticalAlerts()">Refresh Alerts</button>
                     </div>
 
                     <div id="saTabBackups" class="tab-pane">
@@ -5116,6 +5135,8 @@ body{
             if (!view || !sections || !target) return;
             myRezultzPushSectionState("superAdminView", tabId);
             if (tabId === 'saTabBackups') { setTimeout(() => { loadMyRezultzBackupStatus(); }, 0); }
+            if (tabId === 'saTabSystemHealth') { setTimeout(loadSupportSystemHealth, 0); }
+            if (tabId === 'saTabCriticalAlerts') { setTimeout(loadSupportCriticalAlerts, 0); }
 
             /* Remember the original location once. */
             if (!sections.__portalPlaceholder) {
@@ -8607,6 +8628,37 @@ body:has(#authView) {
                 document.getElementById('texinAllocateUnits').value = '';
                 await loadTexinSmsAdmin();
             } catch (error) { resultBox.textContent = error.message || 'Could not allocate credits.'; }
+        }
+
+        async function loadSupportSystemHealth() {
+            const box = document.getElementById('saSystemHealthResults');
+            const stamp = document.getElementById('saSystemHealthCheckedAt');
+            if (!box) return;
+            box.innerHTML = '<p>Checking system services...</p>';
+            try {
+                const data = await superAdminSchoolApi('/api/support/system-health');
+                const items = Array.isArray(data.checks) ? data.checks : [];
+                box.innerHTML = items.map(item => {
+                    const status = String(item.status || 'unknown');
+                    const color = status === 'online' ? '#166534' : status === 'attention' ? '#92400e' : '#991b1b';
+                    const bg = status === 'online' ? '#f0fdf4' : status === 'attention' ? '#fffbeb' : '#fef2f2';
+                    return `<div style="padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:${bg};"><strong>${esc(item.name || 'Service')}</strong><div style="font-weight:700;color:${color};margin:7px 0;">${esc(status.toUpperCase())}</div><small style="color:#475569;">${esc(item.detail || '')}</small></div>`;
+                }).join('') || '<p>No service checks were returned.</p>';
+                if (stamp) stamp.textContent = 'Last checked: ' + new Date(data.checkedAt || Date.now()).toLocaleString();
+            } catch (error) { box.innerHTML = `<p style="color:#b91c1c;">Could not load system health: ${esc(error.message || 'Unknown error')}</p>`; }
+        }
+
+        async function loadSupportCriticalAlerts() {
+            const box = document.getElementById('saCriticalAlertsResults');
+            const stamp = document.getElementById('saCriticalAlertsCheckedAt');
+            if (!box) return;
+            box.textContent = 'Loading alerts...';
+            try {
+                const data = await superAdminSchoolApi('/api/support/critical-alerts');
+                const alerts = Array.isArray(data.alerts) ? data.alerts : [];
+                box.innerHTML = alerts.length ? alerts.map(a => `<div style="padding:12px 0;border-bottom:1px solid #e2e8f0;"><strong style="color:${a.level === 'critical' ? '#b91c1c' : '#92400e'};">${esc(a.title || 'System alert')}</strong><p style="margin:5px 0;color:#475569;">${esc(a.detail || '')}</p><small style="color:#64748b;">${esc(a.when || '')}</small></div>`).join('') : '<p style="color:#166534;font-weight:600;">No critical alerts found in the available recent records.</p>';
+                if (stamp) stamp.textContent = 'Last checked: ' + new Date(data.checkedAt || Date.now()).toLocaleString();
+            } catch (error) { box.innerHTML = `<p style="color:#b91c1c;">Could not load alerts: ${esc(error.message || 'Unknown error')}</p>`; }
         }
 
         async function superAdminSchoolApi(path, options = {}) {
